@@ -27,6 +27,8 @@ export async function GET() {
     `<url><loc>${BASE}/help</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
     `<url><loc>${BASE}/signup</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
     `<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>`,
+    `<url><loc>${BASE}/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
+    `<url><loc>${BASE}/terms</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
     ...(cats ?? []).map(
       (c) =>
         `<url><loc>${BASE}/category/${c.slug}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,

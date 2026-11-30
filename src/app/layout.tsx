@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import FxLayer from "@/components/FxLayer";
+import CookieBanner from "@/components/CookieBanner";
 import { AuthProvider } from "@/context/AuthContext";
 import AuthModal from "@/components/AuthModal";
 import { getNavCategories } from "@/lib/queries";
@@ -91,9 +92,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </ul>
               </div>
               <div className="space-y-2">
-                <p className="font-display font-extrabold text-fg uppercase tracking-widest text-[11px]">Info</p>
+                <p className="font-display font-extrabold text-fg uppercase tracking-widest text-[11px]">Info &amp; Legal</p>
                 <ul className="space-y-1.5">
                   <li><a href="/about" className="hover:text-fg transition">🛡️ About &amp; DMCA</a></li>
+                  <li><a href="/privacy" className="hover:text-fg transition">🔒 Privacy &amp; Cookies</a></li>
+                  <li><a href="/terms" className="hover:text-fg transition">📜 Terms of Service</a></li>
+                  <li><a href="/guides" className="hover:text-fg transition">📘 Gaming Guides</a></li>
                   <li><a href="/help" className="hover:text-fg transition">❓ Help</a></li>
                   <li><a href="/signup" className="hover:text-fg transition">☁️ Cloud Save</a></li>
                   <li><a href="/feedback" className="hover:text-fg transition">💬 Feedback</a></li>
@@ -119,6 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </div>
         </footer>
+        <CookieBanner />
       </body>
     </html>
   );

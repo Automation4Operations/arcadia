@@ -37,12 +37,12 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   },
   stickman: {
     metaDescription:
-      "Play free stickman games online: stickman fighting, shooting, parkour and army battles. No download, instant play on PC and mobile.",
+      "Play free stickman and stick figure games online: stickman fighting, sniper shooting, parkour and army battles. No download, instant play on PC and mobile.",
     intro:
-      "Simple stick figures, serious action. Fight, shoot, run and build stickman armies in these free browser games.",
+      "Simple stick figures, serious action. Play free stick figure games and stickman battles — fight, snipe, run and command armies right in your browser.",
     about: [
-      "Stickman games keep the graphics simple so the gameplay can shine. You will find one-on-one fighters, ragdoll physics games, shooters, parkour runs and battles where your stickman army grows as you win.",
-      "Because they are light, stickman games load fast and run smoothly even on older phones and laptops. Many have short levels, so it is easy to play just one more.",
+      "Stick figure games keep the visuals clean so physics and action shine. You will find one-on-one stickman fighters, ragdoll physics brawls, stickman sniper missions, parkour runs, and army clash games.",
+      "Because stickman and stick figure games are lightweight HTML5 titles, they load fast and run smoothly even on Chromebooks, older phones, and low-RAM laptops.",
     ],
   },
   io: {

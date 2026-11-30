@@ -498,6 +498,177 @@ export const GUIDES: GuideEntry[] = [
       },
     ],
   },
+  {
+    slug: "best-car-driving-games",
+    title: "Best Online Car & Driving Games in Browser (2026)",
+    seoTitle: "Best Online Car & Driving Games in Browser (2026) | Arcadia Games",
+    metaDescription:
+      "Play the best free online car driving games with no download — MR Racer Car Racing, Mega Ramp Car Stunts, Classic Car Driving, and 4x4 Offroad Jeep.",
+    h1: "Best Online Car & Driving Games to Play Free",
+    quickSummary:
+      "The best free online car driving games on ArcadiaGames.app in 2026 are MR Racer Car Racing, Mega Ramp Car Stunts GT Racing, Classic Car Driving Game, and 4x4 Offroad Jeep Driving. All run smoothly in Chrome, Edge, and Safari with zero downloads.",
+    intro:
+      "Whether you want high-speed highway traffic racing, mega-ramp stunts, realistic parking, or offroad 4x4 climbing, browser driving games deliver instant 3D action with WASD or arrow keys. Here are our top tested car driving picks.",
+    updatedAt: "2026-11-30",
+    categoryHref: "/category/driving",
+    categoryLabel: "Browse All 99 Driving Games",
+    picks: [
+      {
+        title: "MR Racer Car Racing",
+        slug: "mr-racer-car-racing-59196",
+        category: "3D Car Racing",
+        summary: "100 challenge levels, chase mode, and supercar upgrades through dense highway traffic.",
+        bestFor: "Highway traffic & career racing",
+      },
+      {
+        title: "Mega Ramp Car Stunts GT Racing",
+        slug: "mega-ramp-car-stunts-gt-racing",
+        category: "Stunt Driving",
+        summary: "Launch GT supercars off sky-high ramps and stick precision rooftop landings.",
+        bestFor: "Mega-ramp stunt fans",
+      },
+      {
+        title: "Classic Car Driving Game",
+        slug: "classic-car-driving-game-87010",
+        category: "Driving Sim",
+        summary: "Smooth city steering, braking, and realistic vehicle handling without heavy installs.",
+        bestFor: "Realistic free-roam driving",
+      },
+      {
+        title: "4x4 Offroad Jeep Driving",
+        slug: "4x4-offroad-jeep-driving-36358",
+        category: "Offroad 4x4",
+        summary: "Climb steep muddy trails and rocky hills in heavy-duty offroad jeeps.",
+        bestFor: "Offroad & hill-climb fans",
+      },
+    ],
+    tips: [
+      "Use WASD or Arrow keys with Spacebar for handbrake drifts around sharp turns.",
+      "Switch to Fullscreen mode inside the Arcadia player for wider peripheral vision in traffic.",
+    ],
+    faqs: [
+      {
+        q: "Can I play 3D car driving games online without downloading?",
+        a: "Yes — all car driving and racing games on ArcadiaGames.app run directly in HTML5/WebGL inside your browser.",
+      },
+      {
+        q: "Do browser driving games work on Chromebook and mobile?",
+        a: "Yes, desktop uses keyboard arrows/WASD while mobile browsers show touch steering and pedals.",
+      },
+    ],
+  },
+  {
+    slug: "best-sniper-games-online",
+    title: "Best Free Sniper Games to Play Online (2026)",
+    seoTitle: "Best Free Sniper Games to Play Online (2026) | Arcadia Games",
+    metaDescription:
+      "Play free sniper games online with no download — Stickman Sniper Tap to Kill, Sniper Shooter 3D, Sniper: Silent Ridge, and Breach Ops on Arcadia Games.",
+    h1: "Best Free Sniper Games to Play Online",
+    quickSummary:
+      "The best free sniper games you can play online with no download on ArcadiaGames.app are Stickman Sniper: Tap to Kill, Sniper Shooter 3D, Sniper: Silent Ridge, and Breach Ops. Aim with your mouse or touchscreen directly in the browser.",
+    intro:
+      "Precision sniper browser games reward patience, steady aim, and smart target priority. From classic stickman sniper missions to 3D long-range tactical scopes, these picks launch in seconds with zero installation.",
+    updatedAt: "2026-11-30",
+    categoryHref: "/category/shooting",
+    categoryLabel: "Browse All Shooting Games",
+    picks: [
+      {
+        title: "Stickman Sniper : Tap To Kill",
+        slug: "stickman-sniper-tap-to-kill-21586",
+        category: "Stickman Sniper",
+        summary: "Classic stick figure sniper missions where timing and environmental shots matter.",
+        bestFor: "Stickman sniper fans",
+      },
+      {
+        title: "Sniper Shooter 3D",
+        slug: "sniper-shooter-3d-87435",
+        category: "3D Sniper",
+        summary: "Zoom in with your scope and eliminate targets cleanly across urban vantage points.",
+        bestFor: "3D scope precision",
+      },
+      {
+        title: "Sniper: Silent Ridge",
+        slug: "sniper-silent-ridge-87138",
+        category: "Tactical Sniper",
+        summary: "Long-range stealth missions with wind, distance, and quiet takedowns.",
+        bestFor: "Tactical stealth missions",
+      },
+      {
+        title: "Breach Ops",
+        slug: "breach-ops-38369",
+        category: "Tactical Shooter",
+        summary: "Fast tactical room-clearing and precision aim challenges.",
+        bestFor: "Close-quarters precision",
+      },
+    ],
+    tips: [
+      "Lower your mouse sensitivity slightly if your scope jitters on long-range shots.",
+      "Watch patrol paths for 2–3 seconds before taking your first shot.",
+    ],
+    faqs: [
+      {
+        q: "Are sniper games on Arcadia Games free?",
+        a: "Yes — every sniper and stickman shooting game on ArcadiaGames.app is 100% free in your browser.",
+      },
+      {
+        q: "Can I play stickman sniper games on a laptop trackpad?",
+        a: "Yes, though a standard mouse gives faster and steadier scope control.",
+      },
+    ],
+  },
+  {
+    slug: "fish-sort-puzzle-tips",
+    title: "Fish Sort Puzzle Tips: How to Beat Hard Aquarium Levels (2026)",
+    seoTitle: "Fish Sort Puzzle Tips: How to Beat Hard Levels (2026) | Arcadia Games",
+    metaDescription:
+      "Stuck on Fish Sort Puzzle Level 29 or hard aquarium stages? Learn how the holding tray works, top winning strategies, and play Fish Sort Puzzle free online.",
+    h1: "Fish Sort Puzzle Tips & Aquarium Strategy Guide",
+    quickSummary:
+      "To beat hard Fish Sort Puzzle levels (like Level 29), keep at least one empty tank or holding-tray slot free, clear matching sets of 3 fish early to unlock buried colors, and never tap trapped fish unless their matching tank is already open.",
+    intro:
+      "Fish Sort Puzzle looks simple at first, but higher aquarium stages quickly punish random taps by filling your limited holding tray. Use these tested rules to clear tough levels cleanly — and play right in your browser with zero downloads.",
+    updatedAt: "2026-11-30",
+    categoryHref: "/game/fish-sort-puzzle-86912",
+    categoryLabel: "Play Fish Sort Puzzle Now",
+    picks: [
+      {
+        title: "Fish Sort Puzzle",
+        slug: "fish-sort-puzzle-86912",
+        category: "Sort Puzzle",
+        summary: "Match 3 identical colorful fish in open tanks while managing your limited holding tray.",
+        bestFor: "Play the main game free",
+      },
+      {
+        title: "Jewel Loop Color Sort",
+        slug: "jewel-loop-color-sort-87150",
+        category: "Sort Puzzle",
+        summary: "Similar color-sorting logic when you want fresh gem-matching stages.",
+        bestFor: "Next puzzle after Fish Sort",
+      },
+      {
+        title: "Color Screw 3D",
+        slug: "color-screw-3d-76426",
+        category: "3D Sort Puzzle",
+        summary: "Same 3-slot tray management rule applied to rotating 3D bolt structures.",
+        bestFor: "3-slot tray strategy fans",
+      },
+    ],
+    tips: [
+      "Always count how many open slots remain in your holding tray before tapping a new color.",
+      "Finish one partial match-3 tank completely before starting a second color.",
+      "On tough levels like Level 29, prioritize uncovering deep stacks rather than clearing easy surface pairs first.",
+    ],
+    faqs: [
+      {
+        q: "How do you beat Fish Sort Puzzle Level 29 and hard aquarium levels?",
+        a: "Avoid filling your holding tray with 3+ different unmatched fish at once. Focus on completing one 3-fish match at a time to keep tray slots open for buried colors.",
+      },
+      {
+        q: "Where can I play Fish Sort Puzzle free online?",
+        a: "You can play Fish Sort Puzzle instantly in your browser at ArcadiaGames.app (/game/fish-sort-puzzle-86912) on PC or mobile with no download.",
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideEntry | undefined {

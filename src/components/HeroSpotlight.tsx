@@ -36,7 +36,7 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
         >
           <Image
             src={g.thumbnailUrl}
-            alt=""
+            alt={`${g.title} backdrop`}
             fill
             sizes="100vw"
             className="scale-125 object-cover blur-2xl brightness-[0.45] saturate-150"
@@ -58,9 +58,9 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             ) : null}
           </div>
 
-          <h1 className="font-display text-4xl font-black leading-[1.05] tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl font-black leading-[1.05] tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
             {game.title}
-          </h1>
+          </h2>
 
           <p className="line-clamp-3 max-w-xl text-sm text-fg/80 sm:text-base">{game.description}</p>
 
@@ -98,7 +98,7 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             <Image
               key={g.id}
               src={g.thumbnailUrl}
-              alt={i === index ? g.title : ""}
+              alt={`${g.title} — Play Free Online Game`}
               fill
               priority={i === 0}
               sizes="(min-width: 768px) 45vw, 100vw"

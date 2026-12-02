@@ -256,9 +256,15 @@ export default function GamePlayer(props: Props) {
   const likePct = totalVotes > 0 ? Math.round((likes / totalVotes) * 100) : 0;
   const fullOn = isFs || pseudoFs;
 
+  const hasAspect = gw > 0 && gh > 0;
   const normalSize = isPortrait
-    ? "mx-auto w-full max-w-[480px] h-[calc(100vh-140px)] min-h-[520px] max-h-[880px] rounded-2xl"
-    : "w-full aspect-[4/3] sm:aspect-auto sm:h-[calc(100vh-140px)] sm:min-h-[460px] sm:max-h-[860px] rounded-2xl";
+    ? "mx-auto w-full max-w-[460px] sm:max-w-[520px] max-h-[calc(100vh-140px)] min-h-[460px] rounded-2xl"
+    : hasAspect
+    ? "mx-auto w-full max-h-[calc(100vh-140px)] min-h-[300px] sm:min-h-[440px] rounded-2xl"
+    : "w-full aspect-[16/9] sm:aspect-auto sm:h-[calc(100vh-140px)] sm:min-h-[460px] sm:max-h-[860px] rounded-2xl";
+
+  const stageStyle: CSSProperties | undefined =
+    !fullOn && !theater && hasAspect ? { aspectRatio: `${gw} / ${gh}` } : undefined;
 
   const wrapperClass = pseudoFs
     ? "fixed inset-0 z-[70] bg-black"
@@ -276,7 +282,7 @@ export default function GamePlayer(props: Props) {
 
   return (
     <div className={wrapperClass}>
-      <div ref={stageRef} className={stageClass}>
+      <div ref={stageRef} className={stageClass} style={stageStyle}>
         {/* ---------- PLAY SCREEN ---------- */}
         {!started && (
           <button
@@ -326,6 +332,7 @@ export default function GamePlayer(props: Props) {
               } catch {}
             }}
             className="h-full w-full border-0"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-downloads"
             allow="accelerometer *; autoplay *; clipboard-write *; encrypted-media *; fullscreen *; gamepad *; gyroscope *; picture-in-picture *; pointer-lock *; web-share *; xr-spatial-tracking *; screen-wake-lock *; storage-access *; attribution-reporting *"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"

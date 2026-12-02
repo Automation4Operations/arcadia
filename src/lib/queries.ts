@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
 
 export type GameCardData = {
@@ -33,7 +34,7 @@ function toCard(r: any): GameCardData {
     id: r.id,
     slug: r.slug,
     title: r.title,
-    description: r.description ?? "",
+    description: r.description ? String(r.description).slice(0, 220) : "",
     thumbnailUrl: r.thumbnail_url,
     iframeUrl: r.iframe_url ?? "",
     playCount: r.play_count,
@@ -55,18 +56,22 @@ function check<T>(res: { data: T | null; error: { message: string } | null }): T
   return res.data as T;
 }
 
-export async function getAllCategories(): Promise<CategoryItem[]> {
-  const rows = check(
-    await getSupabase().from("categories").select("id,slug,name,icon,show_in_nav").order("sort_order"),
-  );
-  return (rows as any[]).map((r) => ({
-    id: r.id,
-    slug: r.slug,
-    name: r.name,
-    icon: r.icon,
-    showInNav: r.show_in_nav !== false,
-  }));
-}
+export const getAllCategories = unstable_cache(
+  async (): Promise<CategoryItem[]> => {
+    const rows = check(
+      await getSupabase().from("categories").select("id,slug,name,icon,show_in_nav").order("sort_order"),
+    );
+    return (rows as any[]).map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      name: r.name,
+      icon: r.icon,
+      showInNav: r.show_in_nav !== false,
+    }));
+  },
+  ["all-categories"],
+  { revalidate: 3600 },
+);
 
 // Only the categories that should appear in menus, chips and homepage rows
 export async function getNavCategories(): Promise<CategoryItem[]> {

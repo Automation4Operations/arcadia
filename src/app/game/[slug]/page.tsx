@@ -236,7 +236,7 @@ export default async function GamePage({ params }: Params) {
           <Link href="/collection/trending-now" className="rounded-xl bg-panel px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-fg">
             Trending Online Games
           </Link>
-          <Link href="/collection/live-multiplayer" className="rounded-xl bg-panel px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-fg">
+          <Link href="/collection/multiplayer" className="rounded-xl bg-panel px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-fg">
             Multiplayer &amp; .io Games
           </Link>
           <Link href="/games" className="rounded-xl bg-panel px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-fg">

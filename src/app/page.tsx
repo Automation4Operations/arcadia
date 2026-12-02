@@ -58,6 +58,10 @@ export default async function HomePage() {
     getPublishedGameCount(),
   ]);
 
+  const seenSlugs = new Set([...slides.map((g) => g.slug), ...trending.map((g) => g.slug)]);
+  const uniqueFresh = fresh.filter((g) => !seenSlugs.has(g.slug));
+  const shownFresh = uniqueFresh.length >= 7 ? uniqueFresh : fresh;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,41 +100,15 @@ export default async function HomePage() {
         }}
       />
 
-      {/* Primary SEO H1 & Semantic Intro */}
-      <header className="rounded-3xl bg-panel/60 px-5 py-5 ring-1 ring-edge sm:px-8 sm:py-6">
-        <h1 className="font-display text-2xl font-black tracking-tight text-fg sm:text-4xl">
-          Arcadia Games — Free Online Games, Multiplayer, .io, Action &amp; Brain Games
+      {/* Compact Single-Line H1 so Featured Games sit immediately above the fold */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h1 className="font-display text-xl font-black tracking-tight text-fg sm:text-2xl">
+          Arcadia Games — Play Free Online Browser Games
         </h1>
-        <p className="mt-2 max-w-4xl text-xs leading-relaxed text-mute sm:text-sm">
-          Welcome to <strong className="text-fg">Arcadia Games (ArcadiaGames.app)</strong>, your instant{" "}
-          <strong className="text-fg">online gaming website</strong> to play {roundedGameLabel(total) || "hundreds of"} free Arcadia Games online. Enjoy{" "}
-          <Link href="/category/io" className="text-arcade hover:underline">multiplayer .io games</Link>,{" "}
-          <Link href="/category/action" className="text-arcade hover:underline">action games</Link>,{" "}
-          <Link href="/category/puzzle" className="text-arcade hover:underline">brain &amp; sort puzzles</Link>,{" "}
-          <Link href="/category/board" className="text-arcade hover:underline">online chess &amp; ludo</Link>,{" "}
-          <Link href="/category/driving" className="text-arcade hover:underline">3D driving</Link>, and{" "}
-          <Link href="/collection/2-player" className="text-arcade hover:underline">2 player browser games</Link> — zero downloads, no sign-up required.
-        </p>
-      </header>
-
-      {/* Trending Tags Bar - Centered & Balanced */}
-      <section aria-label="Trending search tags" className="flex flex-wrap items-center justify-center gap-2 py-1">
-        {TRENDING_TAGS.map((tag) => (
-          <Link
-            key={tag.href}
-            href={tag.href}
-            prefetch={false}
-            className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-panel/80 px-3.5 py-1.5 text-xs font-bold text-fg ring-1 ring-edge transition hover:bg-arcade hover:text-ink hover:ring-arcade"
-          >
-            <span>{tag.label}</span>
-            {tag.badge && (
-              <span className="rounded-full bg-sun/20 px-1.5 text-[9px] font-black text-sun group-hover:bg-ink group-hover:text-sun">
-                {tag.badge}
-              </span>
-            )}
-          </Link>
-        ))}
-      </section>
+        <Link href="/games" className="text-xs font-bold text-arcade hover:underline">
+          Browse {roundedGameLabel(total) || "480+"} Games →
+        </Link>
+      </div>
 
       {slides.length > 0 && <HeroSpotlight games={slides} />}
 
@@ -203,12 +181,12 @@ export default async function HomePage() {
 
       <hr className="section-divider" />
 
-      {fresh.length > 0 && (
+      {shownFresh.length > 0 && (
         <GameGrid
           title="New Releases"
           subtitle="Fresh games added this week across all genres"
           icon="✨"
-          games={fresh}
+          games={shownFresh}
           bento
         />
       )}
@@ -273,7 +251,8 @@ export default async function HomePage() {
             Why Play Free Online Games on Arcadia Games?
           </h2>
           <p className="text-sm text-mute mb-5">
-            ArcadiaGames.app is built as a fast, free <strong className="text-fg">online gaming website</strong> — play instant HTML5 &amp; 3D WebGL games on desktop, Chromebook, or mobile with no downloads.
+            Welcome to <strong className="text-fg">Arcadia Games (ArcadiaGames.app)</strong>, your instant{" "}
+            <strong className="text-fg">online gaming website</strong> to play {roundedGameLabel(total) || "hundreds of"} free HTML5 &amp; 3D WebGL games online on desktop, Chromebook, or mobile with no downloads.
           </p>
           <ul className="grid gap-2.5 sm:grid-cols-2 text-sm">
             <li className="flex items-start gap-2"><span className="mt-0.5 text-arcade">✅</span><span><strong className="text-fg">Free online games &amp; browser games</strong> <span className="text-mute">— no download, no installation, instant play</span></span></li>
@@ -289,11 +268,26 @@ export default async function HomePage() {
 
         <div className="border-t border-edge pt-5">
           <h2 className="font-display text-lg font-extrabold text-fg mb-3">
+            Trending Tags &amp; Collections
+          </h2>
+          <div className="mb-4 flex flex-wrap gap-2">
+            {TRENDING_TAGS.map((tag) => (
+              <Link
+                key={tag.href}
+                href={tag.href}
+                prefetch={false}
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-bold text-fg ring-1 ring-edge transition hover:bg-arcade hover:text-ink hover:ring-arcade"
+              >
+                <span>{tag.label}</span>
+              </Link>
+            ))}
+          </div>
+          <h2 className="font-display text-lg font-extrabold text-fg mb-3">
             Popular Game Categories &amp; Trending Collections
           </h2>
           <div className="flex flex-wrap gap-2 text-xs">
             <Link href="/collection/trending-now" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">🔥 Trending Online Games</Link>
-            <Link href="/collection/live-multiplayer" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">🌐 Multiplayer Games</Link>
+            <Link href="/collection/multiplayer" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">🌐 Multiplayer Games</Link>
             <Link href="/category/io" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">⚡ .io Games</Link>
             <Link href="/category/action" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">💥 Action Games</Link>
             <Link href="/category/puzzle" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">🧠 Brain &amp; Puzzle Games</Link>

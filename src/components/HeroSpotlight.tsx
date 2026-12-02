@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { formatCount } from "@/lib/format";
+import { formatCount, cleanCardExcerpt } from "@/lib/format";
 import type { GameCardData } from "@/lib/queries";
 
 export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
@@ -62,7 +62,9 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             {game.title}
           </h2>
 
-          <p className="line-clamp-3 max-w-xl text-sm text-fg/80 sm:text-base">{game.description}</p>
+          <p className="line-clamp-3 max-w-xl text-sm text-fg/80 sm:text-base">
+            {cleanCardExcerpt(game.description, 155)}
+          </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
@@ -79,9 +81,9 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
                 More {game.category.name}
               </Link>
             ) : null}
-            {game.playCount > 0 ? (
+            {game.playCount >= 100 ? (
               <span className="text-xs font-semibold text-fg/70">
-                <span className="font-bold text-white">{formatCount(game.playCount)}</span> {game.playCount === 1 ? "play" : "plays"}
+                <span className="font-bold text-white">{formatCount(game.playCount)}</span> plays
                 {game.ratingAvg ? ` · ★ ${game.ratingAvg.toFixed(1)}` : ""}
               </span>
             ) : null}

@@ -13,6 +13,11 @@ const config: NextConfig = {
         destination: "/game/:slug",
         permanent: true,
       },
+      {
+        source: "/collection/live-multiplayer",
+        destination: "/collection/multiplayer",
+        permanent: true,
+      },
     ];
   },
   async headers() {

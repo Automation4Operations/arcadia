@@ -3,3 +3,20 @@ export function formatCount(n: number): string {
   if (n >= 1_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
   return String(n);
 }
+
+/** Strip raw markdown, How-to-Play/FAQ boilerplate, and truncate cleanly for cards. */
+export function cleanCardExcerpt(raw?: string | null, maxLen = 135): string {
+  if (!raw) return "";
+  let t = raw
+    .replace(/<[^>]+>/g, " ")
+    .replace(/(?:^|\s)(?:#{1,6}\s*(?:Overview|How to Play|Controls|Pro Tips|Frequently Asked Questions)|How to Play:|Controls:|Pro Tips:|Frequently Asked Questions\s*\(FAQs\):)[\s\S]*/i, "")
+    .replace(/#{1,6}\s*/g, "")
+    .replace(/\*\*|__/g, "")
+    .replace(/`+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (t.length <= maxLen) return t;
+  const cut = t.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trimEnd() + "…";
+}

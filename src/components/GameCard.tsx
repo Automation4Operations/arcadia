@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatCount } from "@/lib/format";
+import { formatCount, cleanCardExcerpt } from "@/lib/format";
 import { readRecent } from "@/lib/recent";
 import { getSeededGameStats } from "@/lib/seedStats";
 
@@ -117,7 +117,9 @@ export default function GameCard({ game, featured = false, priority = false, her
           {game.title}
         </h3>
         {(hero || featured) && game.description && (
-          <p className={hero ? "line-clamp-3 text-sm text-mute" : "line-clamp-2 text-xs text-mute"}>{game.description}</p>
+          <p className={hero ? "line-clamp-3 text-sm text-mute" : "line-clamp-2 text-xs text-mute"}>
+            {cleanCardExcerpt(game.description, hero ? 140 : 100)}
+          </p>
         )}
         {hero && (
           <span className="inline-flex w-fit items-center gap-2 rounded-xl bg-arcade px-4 py-2 text-xs font-extrabold text-ink shadow-md shadow-arcade/30 transition group-hover:brightness-110">
@@ -130,8 +132,12 @@ export default function GameCard({ game, featured = false, priority = false, her
               {game.category.name}
             </span>
           )}
-          <span>▶ {formatCount(stats.plays)}</span>
-          <span>👍 {formatCount(stats.likes)}</span>
+          {game.playCount !== undefined && stats.plays >= 100 && (
+            <>
+              <span>▶ {formatCount(stats.plays)}</span>
+              <span>👍 {formatCount(stats.likes)}</span>
+            </>
+          )}
           <span className="ml-auto text-sun font-bold">★ {stats.ratingAvg}</span>
         </div>
       </div>

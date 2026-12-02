@@ -53,9 +53,6 @@ export default function GameGrid({
               >
                 {title}
               </h2>
-              <span className="rounded-full bg-panel px-2 py-0.5 text-[10px] font-bold text-mute ring-1 ring-edge">
-                {games.length}
-              </span>
             </div>
             {subtitle && <p className="text-xs text-mute mt-0.5">{subtitle}</p>}
           </div>

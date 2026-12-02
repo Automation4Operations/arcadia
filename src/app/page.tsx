@@ -64,6 +64,7 @@ export default async function HomePage() {
       {
         "@type": "Organization",
         name: "Arcadia Games",
+        alternateName: ["ArcadiaGames.app", "ArcadiaGames", "Arcadia Games Online"],
         url: SITE,
         logo: `${SITE}/web-app-manifest-512x512.png`,
         email: "contact@arcadiagames.app",
@@ -71,7 +72,7 @@ export default async function HomePage() {
       {
         "@type": "WebSite",
         name: "Arcadia Games",
-        alternateName: "ArcadiaGames.app",
+        alternateName: ["ArcadiaGames.app", "ArcadiaGames", "Arcadia Games Online"],
         url: SITE,
         potentialAction: {
           "@type": "SearchAction",
@@ -98,7 +99,7 @@ export default async function HomePage() {
         </h1>
         <p className="mt-2 max-w-4xl text-xs leading-relaxed text-mute sm:text-sm">
           Welcome to <strong className="text-fg">Arcadia Games (ArcadiaGames.app)</strong>, your instant{" "}
-          <strong className="text-fg">online gaming website</strong> with {roundedGameLabel(total) || "hundreds of"} free browser games. Play{" "}
+          <strong className="text-fg">online gaming website</strong> to play {roundedGameLabel(total) || "hundreds of"} free Arcadia Games online. Enjoy{" "}
           <Link href="/category/io" className="text-arcade hover:underline">multiplayer .io games</Link>,{" "}
           <Link href="/category/action" className="text-arcade hover:underline">action games</Link>,{" "}
           <Link href="/category/puzzle" className="text-arcade hover:underline">brain &amp; sort puzzles</Link>,{" "}

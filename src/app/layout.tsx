@@ -45,11 +45,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-9212888811032637";
 
   return (
-    <html lang="en" data-theme="gaming" suppressHydrationWarning className={display.variable + " " + body.variable + " " + mono.variable}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={display.variable + " " + body.variable + " " + mono.variable}>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('arcadia:theme');if(t==='gaming'||t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('arcadia:theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
           }}
         />
         <script

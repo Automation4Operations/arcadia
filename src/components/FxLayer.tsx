@@ -87,6 +87,7 @@ export default function FxLayer() {
 
   return (
     <>
+      <div className="theme-bg" aria-hidden />
       <div ref={glow} className="cursor-glow" aria-hidden />
       {mode && (
         <EnergyLoader

@@ -51,20 +51,20 @@ function NavbarInner({ categories = [] }: NavbarProps) {
   const [recentCount, setRecentCount] = useState(0);
   const { user, openAuthModal } = useAuth();
   const [playerLevel, setPlayerLevel] = useState(1);
-  const [theme, setTheme] = useState<"gaming" | "dark" | "light">("gaming");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("arcadia:theme");
-      if (saved === "gaming" || saved === "dark" || saved === "light") {
+      if (saved === "light" || saved === "dark") {
         setTheme(saved);
         document.documentElement.setAttribute("data-theme", saved);
       }
     } catch {}
   }, []);
 
-  const cycleTheme = () => {
-    const next = theme === "gaming" ? "dark" : theme === "dark" ? "light" : "gaming";
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     try {
       localStorage.setItem("arcadia:theme", next);
@@ -348,12 +348,12 @@ function NavbarInner({ categories = [] }: NavbarProps) {
 
             <button
               type="button"
-              onClick={cycleTheme}
-              title={`Theme: ${theme} (click to switch)`}
+              onClick={toggleTheme}
+              title={theme === "light" ? "Switch to Dark theme" : "Switch to Light theme"}
               aria-label={`Switch theme (current: ${theme})`}
               className="inline-flex items-center gap-1.5 rounded-xl bg-panel px-2.5 py-2 text-xs font-extrabold text-fg ring-1 ring-edge transition-all hover:ring-arcade hover:scale-105 cursor-pointer whitespace-nowrap"
             >
-              <span>{theme === "gaming" ? "🎮" : theme === "dark" ? "🌙" : "☀️"}</span>
+              <span>{theme === "light" ? "☀️" : "🌙"}</span>
               <span className="hidden sm:inline capitalize">{theme}</span>
             </button>
 

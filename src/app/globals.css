@@ -3,7 +3,43 @@
 @tailwind utilities;
 
 @layer base {
-  html { color-scheme: dark; }
+  :root,
+  html[data-theme="gaming"] {
+    color-scheme: dark;
+    --color-ink: 19 22 33;          /* #131621 Real gaming portal slate */
+    --color-panel: 30 35 51;        /* #1e2333 Crisp game card surface */
+    --color-edge: 47 55 79;         /* #2f374f Subtle clean border */
+    --color-fg: 248 250 252;        /* #f8fafc High-contrast white */
+    --color-mute: 155 166 188;      /* #9ba6bc Clean muted slate */
+    --color-arcade: 32 217 125;     /* #20d97d Gaming emerald accent */
+    --color-arcade-soft: 110 231 183;
+    --color-sun: 255 190 11;        /* #ffbe0b Arcade gold CTA */
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-ink: 10 10 14;          /* #0a0a0e Midnight OLED dark */
+    --color-panel: 20 22 29;        /* #14161d Elevated dark surface */
+    --color-edge: 38 42 54;         /* #262a36 Subtle dark border */
+    --color-fg: 241 245 249;        /* #f1f5f9 Crisp silver-white */
+    --color-mute: 148 163 184;      /* #94a3b8 Slate label */
+    --color-arcade: 56 189 248;     /* #38bdf8 Clean sky blue */
+    --color-arcade-soft: 125 211 252;
+    --color-sun: 250 204 21;        /* #facc15 Clean gold */
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+    --color-ink: 241 245 249;       /* #f1f5f9 Clean portal light canvas */
+    --color-panel: 255 255 255;     /* #ffffff Crisp white cards */
+    --color-edge: 214 222 234;      /* #d6deea Clean card border */
+    --color-fg: 15 23 42;           /* #0f172a Deep slate ink */
+    --color-mute: 71 85 105;        /* #475569 Readable muted slate */
+    --color-arcade: 2 132 199;      /* #0284c7 Crisp portal blue */
+    --color-arcade-soft: 14 165 233;
+    --color-sun: 245 158 11;        /* #f59e0b Warm arcade amber */
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
@@ -14,13 +50,12 @@ html, body {
   overflow-x: clip;
 }
 
-/* ===== Animated aurora background ===== */
+/* ===== Subtle portal backdrop (disabled in light mode) ===== */
 .aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+  display: none;
+}
+.cursor-glow {
+  display: none;
 }
 .aurora::before,
 .aurora::after {
@@ -319,13 +354,12 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none;
 }
 
-/* ===== Section divider with neon glow ===== */
+/* ===== Clean section divider ===== */
 .section-divider {
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.4) 30%, rgba(168, 85, 247, 0.4) 70%, transparent);
+  background: rgb(var(--color-edge) / 0.7);
   border: none;
   margin: 0;
-  box-shadow: 0 0 8px rgba(0, 229, 255, 0.15);
 }
 
 /* ===== Label chip ===== */

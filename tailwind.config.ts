@@ -5,16 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#090B10",          // Deep cyber-obsidian background
-        panel: "#121621",        // Elevated slate card/surface
-        edge: "#22293A",         // Crisp metallic border
-        fg: "#F3F6FC",           // Crisp white-ice text
-        mute: "#8A94A8",         // Muted steel label text
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        panel: "rgb(var(--color-panel) / <alpha-value>)",
+        edge: "rgb(var(--color-edge) / <alpha-value>)",
+        fg: "rgb(var(--color-fg) / <alpha-value>)",
+        mute: "rgb(var(--color-mute) / <alpha-value>)",
         arcade: {
-          DEFAULT: "#00E5FF",    // Electric cyan accent
-          soft: "#66F0FF",
+          DEFAULT: "rgb(var(--color-arcade) / <alpha-value>)",
+          soft: "rgb(var(--color-arcade-soft) / <alpha-value>)",
         },
-        sun: "#CCFF00",          // Neon volt action & highlight
+        sun: "rgb(var(--color-sun) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

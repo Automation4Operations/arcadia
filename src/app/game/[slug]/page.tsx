@@ -248,7 +248,7 @@ export default async function GamePage({ params }: Params) {
         <GameComments slug={game.slug} heading={`What players say about ${game.title}`} title={game.title} category={game.category.name} />
       </article>
 
-      <aside className="space-y-6">
+      <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
         <AdBanner format="rectangle" />
         <MoreLikeThis games={more} />
       </aside>

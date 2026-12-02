@@ -70,7 +70,7 @@ export async function getAllCategories(): Promise<CategoryItem[]> {
 
 // Only the categories that should appear in menus, chips and homepage rows
 export async function getNavCategories(): Promise<CategoryItem[]> {
-  return (await getAllCategories()).filter((c) => c.showInNav !== false);
+  return (await getAllCategories()).filter((c) => c.showInNav !== false || c.slug === "clicker");
 }
 
 export async function getFeaturedHero() {

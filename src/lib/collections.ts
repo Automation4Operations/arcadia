@@ -28,12 +28,28 @@ export const COLLECTIONS: Collection[] = [
       "Fresh games added this week. Be among the first to try brand-new titles across every genre — racing, shooting, puzzle, .io, and more.",
   },
   {
-    slug: "live-multiplayer",
-    name: "Live Multiplayer",
-    icon: "🌐",
-    seoName: "Live Multiplayer Games",
+    slug: "obby-parkour",
+    name: "Obby & Parkour",
+    icon: "🧗",
+    seoName: "Obby & Parkour Games",
     intro:
-      "Real players, real matches, right now. Jump into live .io arenas, battle royales and team games with zero download — just click and play.",
+      "Climb sky towers, dodge moving traps, and race through obstacle courses in your browser with zero downloads.",
+  },
+  {
+    slug: "drift-stunts",
+    name: "Drift & Stunts",
+    icon: "🏎️",
+    seoName: "Drift & Car Stunt Games",
+    intro:
+      "Launch off mega ramps, drift tight corners, and master high-speed 3D car stunts right in your browser.",
+  },
+  {
+    slug: "horror-escape",
+    name: "Horror & Escape",
+    icon: "👻",
+    seoName: "Horror & Escape Games",
+    intro:
+      "Solve tense room-escape riddles, outsmart creepy neighbors, and survive haunted challenges in your browser.",
   },
   {
     slug: "unblocked-hits",
@@ -152,20 +168,65 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       return (rows ?? []).map(toCard);
     }
 
-    if (tagSlug === "live-multiplayer") {
-      // Try category slug "io" then "multiplayer"
+    if (tagSlug === "live-multiplayer" || tagSlug === "multiplayer") {
       const { data: cats } = await db.from("categories").select("id").in("slug", ["io", "multiplayer"]);
       const catIds = (cats ?? []).map((c: any) => c.id);
-      if (catIds.length > 0) {
-        const { data: rows } = await db
-          .from("games")
-          .select(COLUMNS)
-          .eq("is_published", true)
-          .in("category_id", catIds)
-          .order("play_count", { ascending: false })
-          .limit(100);
-        return (rows ?? []).map(toCard);
-      }
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .or(
+          catIds.length > 0
+            ? `category_id.in.(${catIds.join(",")}),title.ilike.%multiplayer%,title.ilike.%.io%`
+            : "title.ilike.%multiplayer%,title.ilike.%.io%"
+        )
+        .order("play_count", { ascending: false })
+        .limit(100);
+      return (rows ?? []).map(toCard);
+    }
+
+    if (tagSlug === "obby-parkour") {
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .or("title.ilike.%obby%,title.ilike.%parkour%,title.ilike.%climb%,description.ilike.%obby%,description.ilike.%parkour%")
+        .order("play_count", { ascending: false })
+        .limit(100);
+      return (rows ?? []).map(toCard);
+    }
+
+    if (tagSlug === "drift-stunts") {
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .or("title.ilike.%drift%,title.ilike.%stunt%,title.ilike.%ramp%,title.ilike.%rally%,description.ilike.%drift%")
+        .order("play_count", { ascending: false })
+        .limit(100);
+      return (rows ?? []).map(toCard);
+    }
+
+    if (tagSlug === "horror-escape") {
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .or("title.ilike.%horror%,title.ilike.%escape%,title.ilike.%icescream%,description.ilike.%horror%,description.ilike.%escape%")
+        .order("play_count", { ascending: false })
+        .limit(100);
+      return (rows ?? []).map(toCard);
+    }
+
+    if (tagSlug === "2-player") {
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .or("title.ilike.%2 player%,title.ilike.%duel%,title.ilike.%chess%,description.ilike.%2 player%,description.ilike.%two player%")
+        .order("play_count", { ascending: false })
+        .limit(100);
+      return (rows ?? []).map(toCard);
     }
 
     if (tagSlug === "unblocked-hits") {

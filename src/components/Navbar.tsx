@@ -25,6 +25,9 @@ type Suggestion = { slug: string; title: string; thumbnailUrl: string };
 const COLLECTIONS = [
   { slug: "trending-now", name: "Trending Now", icon: "🔥" },
   { slug: "latest-games", name: "Latest Games", icon: "✨" },
+  { slug: "obby-parkour", name: "Obby & Parkour", icon: "🧗" },
+  { slug: "drift-stunts", name: "Drift & Stunts", icon: "🏎️" },
+  { slug: "horror-escape", name: "Horror & Escape", icon: "👻" },
   { slug: "unblocked-hits", name: "Works on Chromebook", icon: "💻" },
   { slug: "sort-puzzle", name: "Sort Puzzles", icon: "🧪" },
   { slug: "3d", name: "3D Games", icon: "🧊" },

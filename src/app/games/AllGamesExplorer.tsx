@@ -11,11 +11,13 @@ type Props = {
 };
 
 type FilterTab = "all" | "played" | "unplayed";
+type ModeFilter = "all" | "mobile" | "pc" | "2player" | "multiplayer";
 type SortOption = "popular" | "rating" | "title" | "newest";
 
 export default function AllGamesExplorer({ initialGames, categories }: Props) {
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [selectedCat, setSelectedCat] = useState<string>("all");
+  const [selectedMode, setSelectedMode] = useState<ModeFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("popular");
   const [searchQuery, setSearchQuery] = useState("");
   const [playedSlugs, setPlayedSlugs] = useState<Set<string>>(new Set());
@@ -40,6 +42,22 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
       if (selectedCat !== "all" && g.category.slug !== selectedCat) {
         return false;
       }
+      // Device / Mode filter
+      if (selectedMode !== "all") {
+        const text = `${g.title} ${g.description ?? ""}`.toLowerCase();
+        if (selectedMode === "mobile" && !/(tap|touch|swipe|mobile|puzzle|sort|click)/i.test(text)) {
+          return false;
+        }
+        if (selectedMode === "pc" && !/(wasd|arrow|keyboard|mouse|click|space)/i.test(text)) {
+          return false;
+        }
+        if (selectedMode === "2player" && !/(2 player|two player|duel|1v1|chess)/i.test(text)) {
+          return false;
+        }
+        if (selectedMode === "multiplayer" && g.category.slug !== "io" && !/(multiplayer|\.io|online|battle royale)/i.test(text)) {
+          return false;
+        }
+      }
       // Played / Unplayed tab
       const isPlayed = playedSlugs.has(g.slug);
       if (activeTab === "played" && !isPlayed) return false;
@@ -52,7 +70,7 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
       if (sortBy === "title") return a.title.localeCompare(b.title);
       return 0;
     });
-  }, [initialGames, searchQuery, selectedCat, activeTab, sortBy, playedSlugs]);
+  }, [initialGames, searchQuery, selectedCat, selectedMode, activeTab, sortBy, playedSlugs]);
 
   return (
     <div className="space-y-6">
@@ -146,16 +164,45 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
         ))}
       </div>
 
+      {/* Device & Mode Filter Pills */}
+      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+        {(
+          [
+            ["all", "All Modes"],
+            ["mobile", "📱 Mobile & Touch"],
+            ["pc", "⌨️ PC & Keyboard"],
+            ["2player", "👥 2-Player"],
+            ["multiplayer", "🌐 Multiplayer / .io"],
+          ] as [ModeFilter, string][]
+        ).map(([mode, label]) => (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => setSelectedMode(mode)}
+            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ring-1 transition cursor-pointer ${
+              selectedMode === mode
+                ? "bg-sun text-ink ring-sun"
+                : "bg-ink text-mute ring-edge hover:text-fg"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Games Count */}
       <div className="flex items-center justify-between text-xs text-mute">
         <span>Showing {filteredGames.length} games</span>
-        {selectedCat !== "all" && (
+        {(selectedCat !== "all" || selectedMode !== "all") && (
           <button
             type="button"
-            onClick={() => setSelectedCat("all")}
+            onClick={() => {
+              setSelectedCat("all");
+              setSelectedMode("all");
+            }}
             className="text-arcade hover:underline cursor-pointer"
           >
-            Reset genre filter
+            Reset filters
           </button>
         )}
       </div>

@@ -68,6 +68,10 @@ export default async function HomePage() {
         url: SITE,
         logo: `${SITE}/web-app-manifest-512x512.png`,
         email: "contact@arcadiagames.app",
+        sameAs: [
+          "https://www.instagram.com/arcadiagames.app/",
+          "https://www.youtube.com/@arcadiagamesapp",
+        ],
       },
       {
         "@type": "WebSite",

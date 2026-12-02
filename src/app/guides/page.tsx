@@ -5,7 +5,7 @@ import { GUIDES } from "@/lib/guidesData";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Browser Gaming Guides & Curated Lists (2026) | Arcadia Games",
+  title: "Browser Gaming Guides & Curated Lists (2026)",
   description:
     "Explore tested browser game guides on Arcadia Games: best .io games, sort & brain puzzles, 3D WebGL hits, and games that work smoothly on Chromebook.",
   alternates: { canonical: "https://arcadiagames.app/guides" },

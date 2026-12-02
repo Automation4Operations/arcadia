@@ -3,9 +3,9 @@ import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 
 export const metadata: Metadata = {
-  title: "About Us & DMCA Compliance | Arcadia Games",
+  title: "About Us & DMCA Compliance",
   description:
-    "Learn about Arcadia Games (arcadiagames.app), our authorized HTML5 and 3D WebGL game catalog, and DMCA copyright compliance.",
+    "Learn about Arcadia Games (arcadiagames.app), our authorized HTML5 and 3D WebGL browser game catalog, and DMCA copyright compliance.",
   alternates: { canonical: "https://arcadiagames.app/about" },
 };
 
@@ -13,38 +13,37 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 text-fg">
       <div className="rounded-3xl bg-panel p-8 ring-1 ring-edge shadow-2xl space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full bg-arcade/15 px-3.5 py-1 text-xs font-extrabold text-arcade ring-1 ring-arcade/30">
-          ⚡ Official Portal Information
-        </div>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-arcade">
+          Official Portal Information
+        </p>
 
         <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-fg">
           About Arcadia Games
         </h1>
 
         <p className="text-sm text-mute leading-relaxed">
-          Welcome to <strong className="text-fg">Arcadia Games (arcadiagames.app)</strong> — a next-generation HTML5 and
-          3D WebGL browser gaming platform. We curate instant-play action, battle royale, precision driving, physics
-          puzzles, and multiplayer board games that run smoothly across desktop and mobile devices with zero downloads
-          required.
+          <strong className="text-fg">Arcadia Games (arcadiagames.app)</strong> is a free HTML5 and 3D WebGL browser
+          game portal. Play action, racing, puzzle, multiplayer .io, and classic board games directly in your browser on
+          PC, Chromebook, or mobile with zero downloads required.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="rounded-2xl bg-ink p-4 ring-1 ring-edge">
-            <h3 className="font-display text-sm font-bold text-sun">🚀 Instant Play</h3>
+            <h2 className="font-display text-sm font-bold text-sun">Instant Browser Play</h2>
             <p className="mt-1 text-xs text-mute">
-              Zero installations. Launch 3D WebGL & HTML5 games directly in your browser.
+              No installations or plugins. Launch HTML5 and WebGL games directly in your tab.
             </p>
           </div>
           <div className="rounded-2xl bg-ink p-4 ring-1 ring-edge">
-            <h3 className="font-display text-sm font-bold text-arcade">🛡️ Verified Feeds</h3>
+            <h2 className="font-display text-sm font-bold text-arcade">Authorized Game Feeds</h2>
             <p className="mt-1 text-xs text-mute">
-              Games are provided through the official GameMonetize publisher network.
+              Games are embedded through authorized HTML5 distribution partners such as GameMonetize.
             </p>
           </div>
           <div className="rounded-2xl bg-ink p-4 ring-1 ring-edge">
-            <h3 className="font-display text-sm font-bold text-emerald-400">📱 Cross-Device</h3>
+            <h2 className="font-display text-sm font-bold text-fg">Desktop &amp; Mobile Ready</h2>
             <p className="mt-1 text-xs text-mute">
-              Optimized for desktop keyboard/mouse and mobile touch controls.
+              Supports keyboard and mouse on laptops as well as touch controls on phones and tablets.
             </p>
           </div>
         </div>
@@ -53,7 +52,7 @@ export default function AboutPage() {
 
         <div className="space-y-3">
           <h2 className="font-display text-xl font-extrabold text-fg">
-            📜 Intellectual Property & DMCA Takedown Notice
+            Intellectual Property &amp; DMCA Takedown Notice
           </h2>
           <p className="text-sm text-mute leading-relaxed">
             All games published on Arcadia Games are embedded via an authorized distribution feed (GameMonetize.com) and

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Arcadia Games",
+  title: "Terms of Service",
   description:
     "Terms of Service for Arcadia Games (arcadiagames.app), covering free browser gameplay, third-party HTML5 game embeds, Cloud Save accounts, and DMCA compliance.",
   alternates: { canonical: "https://arcadiagames.app/terms" },

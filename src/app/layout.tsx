@@ -67,13 +67,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </AuthProvider>
         <footer className="mt-20 border-t border-edge bg-panel/50 py-10 text-xs text-mute">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 space-y-6">
-            {/* Nav links */}
+            {/* Nav links — balanced 5-5-5-5 columns */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="space-y-2">
                 <p className="font-display font-extrabold text-fg uppercase tracking-widest text-[11px]">Explore</p>
                 <ul className="space-y-1.5">
                   <li><a href="/" className="hover:text-fg transition">🏠 Home</a></li>
                   <li><a href="/games" className="hover:text-fg transition">🎮 All Games</a></li>
+                  <li><a href="/guides" className="hover:text-fg transition">📘 Gaming Guides</a></li>
                   <li><a href="/scores" className="hover:text-fg transition">🏆 Scores</a></li>
                   <li><a href="/reviews" className="hover:text-fg transition">⭐ Reviews</a></li>
                 </ul>
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <ul className="space-y-1.5">
                   <li><a href="/collection/trending-now" className="hover:text-fg transition">🔥 Trending Now</a></li>
                   <li><a href="/collection/3d" className="hover:text-fg transition">🧊 3D Games</a></li>
+                  <li><a href="/collection/2-player" className="hover:text-fg transition">👥 2 Player</a></li>
                   <li><a href="/collection/multiplayer" className="hover:text-fg transition">🌍 Multiplayer</a></li>
                   <li><a href="/collection/zombie" className="hover:text-fg transition">🧟 Zombie</a></li>
                 </ul>
@@ -94,6 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <li><a href="/category/driving" className="hover:text-fg transition">🚗 Driving</a></li>
                   <li><a href="/category/io" className="hover:text-fg transition">⚡ .io Games</a></li>
                   <li><a href="/category/puzzle" className="hover:text-fg transition">🧩 Puzzle</a></li>
+                  <li><a href="/category/board" className="hover:text-fg transition">♟️ Board &amp; Chess</a></li>
                 </ul>
               </div>
               <div className="space-y-2">
@@ -102,9 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <li><a href="/about" className="hover:text-fg transition">🛡️ About &amp; DMCA</a></li>
                   <li><a href="/privacy" className="hover:text-fg transition">🔒 Privacy &amp; Cookies</a></li>
                   <li><a href="/terms" className="hover:text-fg transition">📜 Terms of Service</a></li>
-                  <li><a href="/guides" className="hover:text-fg transition">📘 Gaming Guides</a></li>
                   <li><a href="/help" className="hover:text-fg transition">❓ Help</a></li>
-                  <li><a href="/signup" className="hover:text-fg transition">☁️ Cloud Save</a></li>
                   <li><a href="/feedback" className="hover:text-fg transition">💬 Feedback</a></li>
                 </ul>
               </div>

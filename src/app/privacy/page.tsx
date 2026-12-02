@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Cookie Policy | Arcadia Games",
+  title: "Privacy Policy & Cookie Policy",
   description:
     "Read the Privacy Policy and Cookie Policy for Arcadia Games (arcadiagames.app), including Google AdSense advertising cookie disclosures and opt-out options.",
   alternates: { canonical: "https://arcadiagames.app/privacy" },

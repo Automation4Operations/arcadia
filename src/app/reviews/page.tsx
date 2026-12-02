@@ -6,7 +6,7 @@ import AdBanner from "@/components/AdBanner";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Player Reviews & Ratings — Arcadia Games",
+  title: "Player Reviews & Ratings",
   description:
     "Read genuine gamer reviews and see player ratings for top HTML5 and 3D browser games. Rate what you played and share your feedback.",
   alternates: {

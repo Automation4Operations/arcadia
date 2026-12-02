@@ -6,7 +6,7 @@ import AdBanner from "@/components/AdBanner";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Arcade Scores & Leaderboard — Arcadia Games",
+  title: "Arcade Scores & Leaderboard",
   description:
     "Track your personal gamer level, XP, and discover top-ranked games on Arcadia Games. No downloads required.",
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ScoresPage() {
-  const trendingGames = await getTrending(25);
+  const trendingGames = (await getTrending(25)).sort((a, b) => b.playCount - a.playCount);
 
   return (
     <main className="mx-auto max-w-[1440px] space-y-8 px-4 py-8 sm:px-6">

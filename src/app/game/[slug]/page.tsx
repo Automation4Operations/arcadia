@@ -8,7 +8,7 @@ import AdBanner from "@/components/AdBanner";
 import { getGameBySlug } from "@/lib/queries";
 import { getGameVotes, getMoreLikeThis } from "@/lib/gamePage";
 import { getSeededGameStats } from "@/lib/seedStats";
-import { formatCount } from "@/lib/format";
+import { formatCount, cleanCardExcerpt } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -187,14 +187,18 @@ export default async function GamePage({ params }: Params) {
               </span>
             )}
             <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
-              ▶ {seeded.plays.toLocaleString()} plays
+              Browser — HTML5 / WebGL
             </span>
-            <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
-              👍 {seeded.likes.toLocaleString()} · 👎 {seeded.dislikes.toLocaleString()}
-            </span>
-            <span className="rounded-full bg-sun/10 px-3 py-1 font-bold text-sun ring-1 ring-sun/30">
-              ★ {seeded.ratingAvg} · {seeded.reviewCount.toLocaleString()} reviews
-            </span>
+            {seeded.plays >= 100 && (
+              <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
+                ▶ {seeded.plays.toLocaleString()} plays
+              </span>
+            )}
+            {(votes.likeCount + votes.dislikeCount) >= 5 && (
+              <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
+                👍 {votes.likeCount.toLocaleString()} · 👎 {votes.dislikeCount.toLocaleString()}
+              </span>
+            )}
           </div>
         </header>
 
@@ -202,7 +206,9 @@ export default async function GamePage({ params }: Params) {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <section className="rounded-2xl bg-panel/70 p-5 ring-1 ring-edge">
             <h2 className="mb-2 font-display text-lg font-bold text-fg">About {game.title}</h2>
-            <p className="text-sm leading-relaxed text-fg/85">{game.description}</p>
+            <p className="text-sm leading-relaxed text-fg/85">
+              {game.instructions ? cleanCardExcerpt(game.description, 420) : cleanText(game.description)}
+            </p>
           </section>
           {game.instructions && (
             <section className="rounded-2xl bg-panel/70 p-5 ring-1 ring-edge">

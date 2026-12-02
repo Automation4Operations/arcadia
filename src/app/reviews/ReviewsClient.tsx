@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { readRecent } from "@/lib/recent";
-import { getSeededGameStats, getSeededReviews } from "@/lib/seedStats";
 import type { GameCardData } from "@/lib/queries";
 
 type Props = {
@@ -70,7 +69,6 @@ export default function ReviewsClient({ topGames }: Props) {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {recentGames.map((game) => {
-                const stats = getSeededGameStats(game.slug);
                 return (
                   <div
                     key={game.slug}
@@ -81,17 +79,13 @@ export default function ReviewsClient({ topGames }: Props) {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={game.thumbnailUrl}
-                          alt=""
+                          alt={game.title}
                           className="h-12 w-16 rounded-xl object-cover ring-1 ring-edge shrink-0"
                         />
                         <div className="min-w-0">
                           <h4 className="font-bold text-fg truncate text-sm">{game.title}</h4>
-                          <p className="text-[10px] text-mute">Played recently</p>
+                          <p className="text-[10px] text-mute">Played recently on this device</p>
                         </div>
-                      </div>
-                      <div className="mt-3 flex items-center justify-between text-xs">
-                        <span className="text-sun font-bold">★ {stats.ratingAvg} / 5.0</span>
-                        <span className="text-mute">{stats.reviewCount} community reviews</span>
                       </div>
                     </div>
                     <div className="mt-4 flex gap-2">
@@ -120,12 +114,7 @@ export default function ReviewsClient({ topGames }: Props) {
       {activeTab === "unplayed" && (
         <section className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            {topGames.map((game) => {
-              const stats = getSeededGameStats(game.slug, game.playCount, game.ratingAvg);
-              const reviews = getSeededReviews(game.slug, game.title, game.category.name);
-              const sampleReview = reviews[0];
-
-              return (
+            {topGames.map((game) => (
                 <div
                   key={game.id}
                   className="rounded-2xl bg-panel/70 p-5 ring-1 ring-edge space-y-3 transition hover:ring-arcade/50"
@@ -135,7 +124,7 @@ export default function ReviewsClient({ topGames }: Props) {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={game.thumbnailUrl}
-                        alt=""
+                        alt={game.title}
                         className="h-11 w-14 rounded-xl object-cover ring-1 ring-edge shrink-0"
                       />
                       <div>
@@ -143,36 +132,24 @@ export default function ReviewsClient({ topGames }: Props) {
                         <p className="text-[10px] text-mute">{game.category.name}</p>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-sm font-bold text-sun">★ {stats.ratingAvg}</span>
-                      <p className="text-[10px] text-mute">{stats.reviewCount} reviews</p>
-                    </div>
+                    {game.ratingAvg >= 3.5 && (
+                      <span className="text-sm font-bold text-sun">★ {game.ratingAvg.toFixed(1)}</span>
+                    )}
                   </div>
-
-                  {sampleReview && (
-                    <div className="rounded-xl bg-ink/60 p-3 text-xs ring-1 ring-edge/60">
-                      <div className="flex items-center justify-between text-[10px] text-mute mb-1">
-                        <span className="font-bold text-fg">{sampleReview.name}</span>
-                        <span className="text-sun">{"★".repeat(sampleReview.rating)}</span>
-                      </div>
-                      <p className="italic text-fg/80">&quot;{sampleReview.body}&quot;</p>
-                    </div>
-                  )}
 
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-[11px] text-mute">
-                      ▶ {stats.plays.toLocaleString()} plays
+                      {game.playCount >= 100 ? `▶ ${game.playCount.toLocaleString()} plays` : "Browser HTML5"}
                     </span>
                     <Link
-                      href={`/game/${game.slug}`}
+                      href={`/game/${game.slug}#comments`}
                       className="rounded-xl bg-arcade px-3.5 py-1.5 text-xs font-extrabold text-ink hover:brightness-110 transition"
                     >
                       Play &amp; Review →
                     </Link>
                   </div>
                 </div>
-              );
-            })}
+            ))}
           </div>
         </section>
       )}

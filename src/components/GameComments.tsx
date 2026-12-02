@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { getSeededReviews, getSeededGameStats } from "@/lib/seedStats";
 
 type Kind = "comment" | "suggestion" | "issue";
 type Item = { id: string; kind: Kind; name: string; body: string; created_at: string; rating?: number };
@@ -46,10 +45,6 @@ export default function GameComments({
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
-
-  // Seeded reviews + stats
-  const seededReviews = slug && title ? getSeededReviews(slug, title, category) : [];
-  const stats = slug ? getSeededGameStats(slug) : null;
 
   // Remember the player's nickname
   useEffect(() => {
@@ -106,25 +101,14 @@ export default function GameComments({
   const current = KINDS.find((k) => k.value === kind)!;
   const tooLong = body.length > 500;
 
-  // Merge seeded reviews (first) + real API comments
-  const allItems: Item[] = [
-    ...seededReviews.map((r) => ({ id: r.id, kind: r.kind, name: r.name, body: r.body, created_at: r.created_at, rating: r.rating })),
-    ...realItems,
-  ];
-
-  const totalReviews = stats ? stats.reviewCount : allItems.length;
+  const allItems: Item[] = realItems;
 
   return (
-    <section className="mt-8 rounded-2xl bg-panel/70 p-5 ring-1 ring-edge" aria-label={heading}>
+    <section id="comments" className="mt-8 rounded-2xl bg-panel/70 p-5 ring-1 ring-edge" aria-label={heading}>
       <div className="flex items-center gap-2">
         <span className="h-5 w-1 rounded-full bg-sun" />
         <h2 className="font-display text-lg font-bold text-fg">{heading}</h2>
-        {stats && (
-          <span className="ml-auto text-xs font-semibold text-mute">
-            ★ <span className="text-sun font-bold">{stats.ratingAvg}</span> · {totalReviews.toLocaleString()} Player Reviews
-          </span>
-        )}
-        {!stats && allItems.length > 0 && <span className="text-xs text-mute">({allItems.length})</span>}
+        {allItems.length > 0 && <span className="text-xs text-mute">({allItems.length})</span>}
       </div>
 
       {/* Form */}

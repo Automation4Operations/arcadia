@@ -113,3 +113,25 @@ create policy "own profile read"   on public.profiles for select to authenticate
 create policy "own profile update" on public.profiles for update to authenticated using (auth.uid() = id);
 create policy "own favorites" on public.favorites    for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "own history"   on public.play_history for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create table if not exists public.game_cloud_saves (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  game_slug text not null,
+  save_data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, game_slug)
+);
+
+alter table public.game_cloud_saves enable row level security;
+
+drop policy if exists "Users can read own cloud saves" on public.game_cloud_saves;
+create policy "Users can read own cloud saves"
+  on public.game_cloud_saves for select using (auth.uid() = user_id);
+
+drop policy if exists "Users can insert own cloud saves" on public.game_cloud_saves;
+create policy "Users can insert own cloud saves"
+  on public.game_cloud_saves for insert with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own cloud saves" on public.game_cloud_saves;
+create policy "Users can update own cloud saves"
+  on public.game_cloud_saves for update using (auth.uid() = user_id) with check (auth.uid() = user_id);

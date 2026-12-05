@@ -5,6 +5,84 @@ import type { CSSProperties } from "react";
 import { pushRecent } from "@/lib/recent";
 import { recordPlay, saveGameState } from "@/lib/progress";
 import { formatCount } from "@/lib/format";
+import { supabase } from "@/lib/supabaseClient";
+
+type CloudSavePayload = Record<string, unknown> | unknown[] | string | number | boolean | null;
+
+interface PlaygamaWrapHostAuth {
+  isLoggedIn: boolean;
+  userId: string | null;
+  userName: string | null;
+  avatarUrl: string | null;
+}
+
+interface PlaygamaWrapHostCloudSave {
+  load: (gameKey?: string) => Promise<CloudSavePayload>;
+  save: (data: CloudSavePayload, gameKey?: string) => Promise<void>;
+}
+
+interface PlaygamaWrapHostConfig {
+  clid: string;
+  container: HTMLElement;
+  gameUrl: string;
+  auth: PlaygamaWrapHostAuth;
+  cloudSave: PlaygamaWrapHostCloudSave;
+  onReady?: () => void;
+  onError?: (err?: unknown) => void;
+}
+
+interface PlaygamaWrapHostAPI {
+  init: (config: PlaygamaWrapHostConfig) => Promise<unknown> | unknown;
+  destroy?: () => void;
+}
+
+declare global {
+  interface Window {
+    PlaygamaWrapHost?: PlaygamaWrapHostAPI;
+  }
+}
+
+const DEFAULT_PLAYGAMA_CLID = "p_14a3441d-ad92-4cfe-be9f-8da30201a634";
+
+function loadWrapHostScript(sdkUrl: string): Promise<void> {
+  if (typeof window === "undefined") return Promise.reject(new Error("No window"));
+  if (window.PlaygamaWrapHost) return Promise.resolve();
+
+  const existing = document.querySelector<HTMLScriptElement>('script[data-playgama-wraphost="true"]');
+  if (existing) {
+    if (existing.dataset.loaded === "true") return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error("WrapHost SDK failed to load")), { once: true });
+    });
+  }
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = sdkUrl;
+    script.async = true;
+    script.dataset.playgamaWraphost = "true";
+    script.addEventListener(
+      "load",
+      () => {
+        script.dataset.loaded = "true";
+        resolve();
+      },
+      { once: true }
+    );
+    script.addEventListener("error", () => reject(new Error("WrapHost SDK failed to load")), { once: true });
+    document.head.appendChild(script);
+  });
+}
+
+function normalizeSavePayload(data: CloudSavePayload): CloudSavePayload {
+  if (typeof data !== "string") return data ?? {};
+  try {
+    return JSON.parse(data) as CloudSavePayload;
+  } catch {
+    return { raw: data };
+  }
+}
 
 type GameObj = {
   slug: string;
@@ -15,6 +93,7 @@ type GameObj = {
   height?: number;
   likeCount?: number;
   dislikeCount?: number;
+  wrapHostBundleUrl?: string;
 };
 
 type Props = {
@@ -24,6 +103,9 @@ type Props = {
   thumbnailUrl?: string;
   categoryName?: string;
   game?: GameObj;
+  wrapHostBundleUrl?: string;
+  wrapHostSdkUrl?: string;
+  clid?: string;
 };
 
 type Vote = "like" | "dislike" | null;
@@ -41,8 +123,17 @@ export default function GamePlayer(props: Props) {
   const isPortrait = gw > 0 && gh > 0 && gh > gw;
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const wrapHostContainerRef = useRef<HTMLDivElement>(null);
   const autoStartedRef = useRef(false);
+  const launchLoggedRef = useRef(false);
+
+  const wrapHostBundleUrl = props.wrapHostBundleUrl || props.game?.wrapHostBundleUrl || "";
+  const wrapHostSdkUrl = (props.wrapHostSdkUrl ?? process.env.NEXT_PUBLIC_PLAYGAMA_WRAPHOST_SDK ?? "").trim();
+  const clid = props.clid || process.env.NEXT_PUBLIC_PLAYGAMA_CLID || DEFAULT_PLAYGAMA_CLID;
   const isPlaygama = rawIframeUrl.includes("playgama.com");
+
+  const [wrapHostFailed, setWrapHostFailed] = useState(false);
+  const useWrapHost = Boolean(wrapHostBundleUrl && wrapHostSdkUrl && !wrapHostFailed);
 
   const [started, setStarted] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -148,13 +239,115 @@ export default function GamePlayer(props: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [started]);
 
-  /* Skip Arcadia's extra Play cover for Playgama games (Playgama shows its own Let's Play screen) */
+  /* Mode A: PlaygamaWrapHost self-hosted bundle (active only when bundle + SDK URLs are configured) */
   useEffect(() => {
-    if (!isPlaygama || autoStartedRef.current) return;
+    if (!useWrapHost) return;
+    let cancelled = false;
+    setStarted(true);
+    setLoaded(false);
+
+    (async () => {
+      try {
+        await loadWrapHostScript(wrapHostSdkUrl);
+        if (cancelled) return;
+        const wrapHost = window.PlaygamaWrapHost;
+        const container = wrapHostContainerRef.current;
+        if (!wrapHost || !container) {
+          throw new Error("PlaygamaWrapHost unavailable");
+        }
+
+        const { data: authData } = await supabase.auth.getUser();
+        const user = authData?.user ?? null;
+        const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
+        const userName =
+          (typeof meta.full_name === "string" && meta.full_name) ||
+          (typeof meta.name === "string" && meta.name) ||
+          (typeof meta.username === "string" && meta.username) ||
+          user?.email?.split("@")[0] ||
+          null;
+        const avatarUrl = typeof meta.avatar_url === "string" ? meta.avatar_url : null;
+
+        logGameLaunch();
+
+        await wrapHost.init({
+          clid,
+          container,
+          gameUrl: wrapHostBundleUrl,
+          auth: {
+            isLoggedIn: Boolean(user),
+            userId: user?.id ?? null,
+            userName,
+            avatarUrl,
+          },
+          cloudSave: {
+            load: async (gameKey?: string) => {
+              const targetSlug = gameKey || slug;
+              if (user) {
+                const { data } = await supabase
+                  .from("game_cloud_saves")
+                  .select("save_data")
+                  .eq("user_id", user.id)
+                  .eq("game_slug", targetSlug)
+                  .maybeSingle();
+                return (data?.save_data as CloudSavePayload) ?? null;
+              }
+              try {
+                const raw = localStorage.getItem(`arcadia_save_${targetSlug}`);
+                return raw ? (JSON.parse(raw) as CloudSavePayload) : null;
+              } catch {
+                return null;
+              }
+            },
+            save: async (data: CloudSavePayload, gameKey?: string) => {
+              const targetSlug = gameKey || slug;
+              const normalizedData = normalizeSavePayload(data);
+              if (user) {
+                await supabase
+                  .from("game_cloud_saves")
+                  .upsert(
+                    {
+                      user_id: user.id,
+                      game_slug: targetSlug,
+                      save_data: normalizedData,
+                      updated_at: new Date().toISOString(),
+                    },
+                    { onConflict: "user_id,game_slug" }
+                  );
+                return;
+              }
+              try {
+                localStorage.setItem(`arcadia_save_${targetSlug}`, JSON.stringify(normalizedData));
+              } catch {}
+            },
+          },
+          onReady: () => {
+            if (!cancelled) setLoaded(true);
+          },
+          onError: () => {
+            if (!cancelled) setWrapHostFailed(true);
+          },
+        });
+      } catch {
+        if (!cancelled) setWrapHostFailed(true);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      try {
+        window.PlaygamaWrapHost?.destroy?.();
+      } catch {}
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useWrapHost, wrapHostBundleUrl, wrapHostSdkUrl, clid, slug, iframeKey]);
+
+  /* Mode B: Skip Arcadia's extra Play cover for Playgama iframe games */
+  useEffect(() => {
+    if (useWrapHost || !isPlaygama || autoStartedRef.current) return;
     autoStartedRef.current = true;
     startGame();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPlaygama, slug]);
+  }, [useWrapHost, isPlaygama, slug]);
 
   /* Safety: hide the loader after 10s even if the game never reports "loaded" */
   useEffect(() => {
@@ -163,11 +356,9 @@ export default function GamePlayer(props: Props) {
     return () => clearTimeout(t);
   }, [started, loaded, iframeKey]);
 
-  const startGame = () => {
-    if (started) return;
-    setStarted(true);
-    setLoaded(false);
-    if (!slug) return;
+  const logGameLaunch = () => {
+    if (!slug || launchLoggedRef.current) return;
+    launchLoggedRef.current = true;
     pushRecent({ slug, title, thumbnailUrl });
     recordPlay(slug);
     saveGameState(slug, { lastPlayed: Date.now(), title });
@@ -176,6 +367,13 @@ export default function GamePlayer(props: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ slug }),
     }).catch(() => {});
+  };
+
+  const startGame = () => {
+    if (started) return;
+    setStarted(true);
+    setLoaded(false);
+    logGameLaunch();
   };
 
   const reloadGame = () => {
@@ -329,12 +527,15 @@ export default function GamePlayer(props: Props) {
         )}
 
         {/* ---------- GAME ---------- */}
-        {started && (
+        {useWrapHost && (
+          <div ref={wrapHostContainerRef} className="h-full w-full" aria-label={title} />
+        )}
+        {!useWrapHost && started && (
           <iframe
             key={iframeKey}
             src={finalIframeUrl}
             title={title}
-                        onLoad={(e) => {
+            onLoad={(e) => {
               setLoaded(true);
               // Give the keyboard to the game right away
               try {

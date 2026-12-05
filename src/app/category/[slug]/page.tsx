@@ -5,7 +5,7 @@ import AdBanner from "@/components/AdBanner";
 import { getAllCategories, searchGames } from "@/lib/queries";
 import { CATEGORY_CONTENT } from "@/lib/categoryContent";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 export const dynamicParams = true;
 
 export function generateStaticParams() {

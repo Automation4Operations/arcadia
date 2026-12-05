@@ -6,7 +6,7 @@ import AdBanner from "@/components/AdBanner";
 import { COLLECTIONS, getCollection, getCollectionGames } from "@/lib/collections";
 import { COLLECTION_CONTENT } from "@/lib/collectionContent";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const SITE = "https://arcadiagames.app";
 

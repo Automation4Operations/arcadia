@@ -13,7 +13,7 @@ import {
 import { getPublishedGameCount, roundedGameLabel } from "@/lib/stats";
 import { TRENDING_TAGS, TRENDING_QUOTES, RESTRUCTURED_CATEGORY_META } from "@/lib/seoData";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const SITE = "https://arcadiagames.app";
 

@@ -3,8 +3,41 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { formatCount, cleanCardExcerpt } from "@/lib/format";
+import { formatCount, cleanCardExcerpt, optimizeThumbUrl } from "@/lib/format";
 import type { GameCardData } from "@/lib/queries";
+
+function HeroSlideImage({
+  src,
+  alt,
+  sizes,
+  priority,
+  width,
+  className,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  width: number;
+  className: string;
+}) {
+  const [imgSrc, setImgSrc] = useState(() => optimizeThumbUrl(src, width));
+  return (
+    <Image
+      src={imgSrc}
+      alt={alt}
+      fill
+      priority={priority}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      onError={() => {
+        if (imgSrc !== src) setImgSrc(src);
+      }}
+      sizes={sizes}
+      className={className}
+    />
+  );
+}
 
 export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
   const [index, setIndex] = useState(0);
@@ -34,11 +67,12 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             (i === index ? "opacity-100" : "opacity-0")
           }
         >
-          <Image
+          <HeroSlideImage
             src={g.thumbnailUrl}
             alt={`${g.title} backdrop`}
-            fill
             sizes="100vw"
+            priority={i === 0}
+            width={640}
             className="scale-125 object-cover blur-2xl brightness-[0.45] saturate-150"
           />
         </div>
@@ -97,12 +131,12 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
           className="group relative aspect-[16/9] w-full overflow-hidden rounded-2xl ring-2 ring-white/15 shadow-[0_30px_70px_rgba(0,0,0,0.65)]"
         >
           {games.map((g, i) => (
-            <Image
+            <HeroSlideImage
               key={g.id}
               src={g.thumbnailUrl}
               alt={`${g.title} — Play Free Online Game`}
-              fill
               priority={i === 0}
+              width={900}
               sizes="(min-width: 768px) 45vw, 100vw"
               className={
                 "object-cover transition-all duration-700 ease-out " +

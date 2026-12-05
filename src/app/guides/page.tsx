@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function GuidesIndexPage() {
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
       <nav aria-label="Breadcrumb" className="text-xs text-mute">
         <Link href="/" className="hover:text-arcade">Home</Link>
         <span className="mx-1.5" aria-hidden>›</span>
@@ -53,6 +53,6 @@ export default function GuidesIndexPage() {
           </Link>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

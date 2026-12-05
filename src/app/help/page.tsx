@@ -40,7 +40,7 @@ const FAQS = [
 
 export default function HelpPage() {
   return (
-    <main className="mx-auto max-w-4xl space-y-10 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-4xl space-y-10 px-4 py-8 sm:px-6">
       {/* Hero */}
       <div className="rounded-3xl bg-panel/60 p-6 ring-1 ring-edge sm:p-8">
         <h1 className="font-display text-3xl font-black text-fg sm:text-4xl">
@@ -144,6 +144,6 @@ export default function HelpPage() {
       </div>
 
       <AdBanner format="auto" className="my-6" />
-    </main>
+    </div>
   );
 }

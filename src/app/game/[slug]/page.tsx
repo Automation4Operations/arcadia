@@ -41,8 +41,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!game) return { title: "Game not found", robots: { index: false } };
 
   const url = `${SITE}/game/${game.slug}`;
+  const cleanSeoTitle = game.seoTitle?.replace(/\s*[-|—]\s*Arcadia\s*Games$/i, "").trim();
   const title =
-    game.seoTitle || `Play ${game.title} Free Online — No Download (${game.category.name})`;
+    cleanSeoTitle || `Play ${game.title} Free Online — No Download (${game.category.name})`;
   const description = shortText(
     `Play ${game.title} free online on Arcadia Games! Instant ${game.category.name.toLowerCase()} browser game — no download, no sign-up, play on PC & mobile. ${cleanText(game.description)}`,
     158

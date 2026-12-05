@@ -9,6 +9,12 @@ const config: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.arcadiagames.app" }],
+        destination: "https://arcadiagames.app/:path*",
+        permanent: true,
+      },
+      {
         source: "/games/:slug",
         destination: "/game/:slug",
         permanent: true,

@@ -67,7 +67,7 @@ export default async function GuideDetailPage({ params }: Params) {
   };
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -213,6 +213,6 @@ export default async function GuideDetailPage({ params }: Params) {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

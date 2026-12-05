@@ -3,12 +3,12 @@ import { searchGames, getAllCategories } from "@/lib/queries";
 import AllGamesExplorer from "./AllGamesExplorer";
 import AdBanner from "@/components/AdBanner";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "All Games Directory — Play 500+ Free Browser Games",
+  title: "All Games Directory — Play 900+ Free Browser Games",
   description:
-    "Browse our full library of free online games. Filter by genre, played status, or sort by rating. Zero downloads, instant play on phone and PC.",
+    "Browse our full library of 900+ free online games on ArcadiaGames (Arcadia Games). Filter by genre, played status, or sort by rating. Zero downloads, instant play.",
   alternates: {
     canonical: "https://arcadiagames.app/games",
   },
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 
 export default async function GamesPage() {
   const [games, categories] = await Promise.all([
-    searchGames({ take: 500 }),
+    searchGames({ take: 1500 }),
     getAllCategories(),
   ]);
 
   return (
-    <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6">
       {/* Header */}
       <div className="rounded-3xl bg-panel/60 p-6 ring-1 ring-edge sm:p-8">
         <h1 className="font-display text-3xl font-black text-fg sm:text-4xl">
@@ -38,6 +38,6 @@ export default async function GamesPage() {
       />
 
       <AdBanner format="auto" className="my-8" />
-    </main>
+    </div>
   );
 }

@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const label = roundedGameLabel(total);
 
   const title = label
-    ? `Arcadia Games – Play ${label} Free Online Games, Multiplayer & .io`
-    : "Arcadia Games – Free Online Gaming Website, No Download";
+    ? `ArcadiaGames — Play ${label} Free Online Games | Arcadia Games`
+    : "ArcadiaGames — Free Online Browser Games | Arcadia Games";
   const description = `Play ${label || "hundreds of"} free online games on Arcadia Games (ArcadiaGames.app) — multiplayer .io games, action, brain puzzles, online chess, ludo, racing & 3D WebGL. No download!`;
 
   return {
@@ -92,7 +92,7 @@ export default async function HomePage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1440px] space-y-10 px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1440px] space-y-10 px-4 py-6 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -100,15 +100,25 @@ export default async function HomePage() {
         }}
       />
 
-      {/* Compact Single-Line H1 so Featured Games sit immediately above the fold */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <h1 className="font-display text-xl font-black tracking-tight text-fg sm:text-2xl">
-          Arcadia Games — Play Free Online Browser Games
-        </h1>
-        <Link href="/games" className="text-xs font-bold text-arcade hover:underline">
-          Browse {roundedGameLabel(total) || "480+"} Games →
-        </Link>
-      </div>
+      {/* Compact Single-Line H1 + Brand Intro above the fold */}
+      <header className="px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="font-display text-xl font-black tracking-tight text-fg sm:text-2xl">
+            ArcadiaGames — Play {roundedGameLabel(total) || "900+"} Free Online Browser Games
+          </h1>
+          <Link href="/games" className="text-xs font-bold text-arcade hover:underline">
+            Browse {roundedGameLabel(total) || "900+"} Games →
+          </Link>
+        </div>
+        <p className="mt-1 text-xs text-mute sm:text-sm">
+          Play free HTML5 &amp; 3D WebGL games on <strong className="text-fg">Arcadia Games (ArcadiaGames.app)</strong> —{" "}
+          <Link href="/category/io" className="text-arcade hover:underline">.io multiplayer</Link>,{" "}
+          <Link href="/category/action" className="text-arcade hover:underline">action</Link>,{" "}
+          <Link href="/category/puzzle" className="text-arcade hover:underline">puzzles</Link>,{" "}
+          <Link href="/category/driving" className="text-arcade hover:underline">driving</Link> &amp;{" "}
+          <Link href="/collection/2-player" className="text-arcade hover:underline">2-player games</Link> with no downloads.
+        </p>
+      </header>
 
       {slides.length > 0 && <HeroSpotlight games={slides} />}
 
@@ -302,6 +312,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

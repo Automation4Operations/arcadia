@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 text-fg">
+    <div className="mx-auto max-w-4xl px-4 py-10 text-fg">
       <div className="rounded-3xl bg-panel p-8 ring-1 ring-edge shadow-2xl space-y-6">
         <p className="text-xs font-extrabold uppercase tracking-wider text-arcade">
           Official Portal Information
@@ -84,6 +84,6 @@ export default function AboutPage() {
       </div>
 
       <AdBanner format="auto" className="mt-8" />
-    </main>
+    </div>
   );
 }

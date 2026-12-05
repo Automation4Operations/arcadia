@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatCount, cleanCardExcerpt } from "@/lib/format";
+import { formatCount, cleanCardExcerpt, optimizeThumbUrl } from "@/lib/format";
 import { readRecent } from "@/lib/recent";
 import { getSeededGameStats } from "@/lib/seedStats";
 
@@ -42,8 +42,14 @@ const BADGE_LABEL: Record<BadgeType, string> = {
 
 export default function GameCard({ game, featured = false, priority = false, hero = false, badge }: GameCardProps) {
   const [played, setPlayed] = useState(false);
+  const optimizedSrc = optimizeThumbUrl(game.thumbnailUrl, hero ? 640 : featured ? 480 : 400);
+  const [imgSrc, setImgSrc] = useState(optimizedSrc);
   const shownBadge = game.badge ?? badge;
   const stats = getSeededGameStats(game.slug, game.playCount, game.ratingAvg);
+
+  useEffect(() => {
+    setImgSrc(optimizeThumbUrl(game.thumbnailUrl, hero ? 640 : featured ? 480 : 400));
+  }, [game.thumbnailUrl, hero, featured]);
 
   // Real data: has this device played this game before?
   useEffect(() => {
@@ -67,12 +73,15 @@ export default function GameCard({ game, featured = false, priority = false, her
         }`}
       >
         <Image
-          src={game.thumbnailUrl}
+          src={imgSrc}
           alt={`${game.title} — Play Free Online${game.category?.name ? ` ${game.category.name}` : ""} Game`}
           fill
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
+          onError={() => {
+            if (imgSrc !== game.thumbnailUrl) setImgSrc(game.thumbnailUrl);
+          }}
           sizes={hero ? "(max-width: 640px) 100vw, 40vw" : featured ? "(max-width: 768px) 100vw, 320px" : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />

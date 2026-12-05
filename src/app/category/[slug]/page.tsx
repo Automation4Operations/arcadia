@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: Params) {
         </p>
       </header>
       <AdBanner format="auto" className="my-6" />
-      <GameGrid title={`All ${category.name} Games`} games={games} leadFeatured={false} />
+      <GameGrid title={`All ${category.name} Games`} games={games} leadFeatured={false} priorityFirst pageSize={24} />
     </div>
   );
 }

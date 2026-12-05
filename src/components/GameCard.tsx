@@ -55,6 +55,7 @@ export default function GameCard({ game, featured = false, priority = false, her
   return (
     <Link
       href={`/game/${game.slug}`}
+      prefetch={false}
       className={`group relative flex flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-edge transition-all duration-300 hover:-translate-y-1 hover:ring-arcade/70 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)] ${
         hero ? "col-span-2 sm:col-span-3 lg:col-span-2 sm:flex-row sm:items-stretch" : featured ? "md:flex-row md:items-stretch" : ""
       }`}
@@ -70,6 +71,8 @@ export default function GameCard({ game, featured = false, priority = false, her
           alt={`${game.title} — Play Free Online${game.category?.name ? ` ${game.category.name}` : ""} Game`}
           fill
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           sizes={hero ? "(max-width: 640px) 100vw, 40vw" : featured ? "(max-width: 768px) 100vw, 320px" : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />

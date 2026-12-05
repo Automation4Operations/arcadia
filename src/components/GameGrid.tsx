@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import GameCard from "./GameCard";
 import type { GameCardData } from "@/lib/queries";
@@ -13,6 +16,7 @@ type Props = {
   badge?: "hot" | "new";
   moreLabel?: string;
   bento?: boolean;
+  pageSize?: number;
 };
 
 export default function GameGrid({
@@ -26,12 +30,16 @@ export default function GameGrid({
   badge,
   moreLabel,
   bento = false,
+  pageSize,
 }: Props) {
+  const [visibleCount, setVisibleCount] = useState(pageSize ?? games.length);
+
   if (games.length === 0) return null;
 
   // Bento: 1 wide hero card + 6 normal cards fills 2/3/4-column grids with no gaps
   const useBento = bento && games.length >= 7;
-  const shown = useBento ? games.slice(0, 7) : games;
+  const shown = useBento ? games.slice(0, 7) : pageSize ? games.slice(0, visibleCount) : games;
+  const remaining = !useBento && pageSize ? Math.max(0, games.length - shown.length) : 0;
 
   return (
     <section aria-labelledby={"grid-" + title} className="fade-up mt-10">
@@ -80,6 +88,21 @@ export default function GameGrid({
           />
         ))}
       </div>
+
+      {remaining > 0 && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((n) => n + (pageSize ?? 24))}
+            className="inline-flex items-center gap-2 rounded-2xl bg-panel px-6 py-3 text-sm font-extrabold text-fg ring-1 ring-edge transition hover:bg-arcade hover:text-ink hover:ring-arcade cursor-pointer"
+          >
+            <span>Load More Games</span>
+            <span className="rounded-full bg-ink/70 px-2.5 py-0.5 text-xs text-mute">
+              {remaining} left
+            </span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

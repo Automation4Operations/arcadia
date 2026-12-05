@@ -111,7 +111,7 @@ export default function ScoresClient({ trendingGames }: Props) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={game.thumbnailUrl}
-                      alt=""
+                      alt={game.title}
                       className="h-8 w-11 rounded-lg object-cover ring-1 ring-edge shrink-0"
                     />
                     <div className="min-w-0 truncate">

@@ -295,7 +295,7 @@ export default function GamePlayer(props: Props) {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={thumbnailUrl}
-                alt=""
+                alt={`${title} backdrop`}
                 aria-hidden
                 className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
               />

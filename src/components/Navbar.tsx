@@ -224,7 +224,7 @@ function NavbarInner({ categories = [] }: NavbarProps) {
               className="flex w-full items-center gap-3 px-3 py-2 text-left text-xs font-semibold text-fg transition hover:bg-ink cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.thumbnailUrl} alt="" className="h-9 w-12 shrink-0 rounded-md object-cover ring-1 ring-edge" />
+              <img src={s.thumbnailUrl} alt={s.title} className="h-9 w-12 shrink-0 rounded-md object-cover ring-1 ring-edge" />
               <span className="truncate">{s.title}</span>
             </button>
           </li>

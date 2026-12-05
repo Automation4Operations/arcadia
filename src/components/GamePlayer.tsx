@@ -41,6 +41,8 @@ export default function GamePlayer(props: Props) {
   const isPortrait = gw > 0 && gh > 0 && gh > gw;
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const autoStartedRef = useRef(false);
+  const isPlaygama = rawIframeUrl.includes("playgama.com");
 
   const [started, setStarted] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -145,6 +147,14 @@ export default function GamePlayer(props: Props) {
     window.addEventListener("keydown", onKey, { passive: false });
     return () => window.removeEventListener("keydown", onKey);
   }, [started]);
+
+  /* Skip Arcadia's extra Play cover for Playgama games (Playgama shows its own Let's Play screen) */
+  useEffect(() => {
+    if (!isPlaygama || autoStartedRef.current) return;
+    autoStartedRef.current = true;
+    startGame();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPlaygama, slug]);
 
   /* Safety: hide the loader after 10s even if the game never reports "loaded" */
   useEffect(() => {

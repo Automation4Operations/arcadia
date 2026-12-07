@@ -1,0 +1,62 @@
+# Arcadia Games (ArcadiaGames.app)
+
+> Instant browser-based HTML5 and 3D WebGL gaming portal featuring 900+ free online games playable directly in desktop, Chromebook, and mobile browsers with zero downloads, zero installations, and optional cross-device cloud save progress.
+
+## Core Pages & Sitemaps
+- [Home](https://arcadiagames.app/): Featured spotlight, trending games, new releases, and category hubs.
+- [All Games Directory](https://arcadiagames.app/games): Full searchable directory of 900+ free browser games with genre and played filters.
+- [Gaming Guides](https://arcadiagames.app/guides): Tested editorial guides, top game picks, and tips across browser genres.
+- [Top Scores & Leaderboards](https://arcadiagames.app/scores): Most-played games ranked by real community play counts.
+- [Player Reviews](https://arcadiagames.app/reviews): Real player ratings and verified comments across games.
+- [Help & Support Center](https://arcadiagames.app/help): Controls reference, Chromebook troubleshooting, and cloud save FAQ.
+- [About & DMCA](https://arcadiagames.app/about): Portal overview, copyright takedown policy, and publisher attribution details.
+- [Privacy & Cookies Policy](https://arcadiagames.app/privacy): Privacy, AdSense cookie disclosure, and user data policy.
+- [Terms of Service](https://arcadiagames.app/terms): Platform terms and fair-play guidelines.
+- [Main Sitemap](https://arcadiagames.app/sitemap.xml): Complete XML index of homepage, categories, collections, guides, and playable game pages.
+- [Collections Sitemap](https://arcadiagames.app/collections-sitemap.xml): Dedicated XML sitemap for curated collections.
+
+## Game Categories
+- [Shooting Games](https://arcadiagames.app/category/shooting): FPS arenas, sniper challenges, and tactical shooters.
+- [Driving & Racing Games](https://arcadiagames.app/category/driving): 3D car stunts, drift racing, truck driving, and parking simulators.
+- [Action Games](https://arcadiagames.app/category/action): Fighting, stealth, zombie survival, and fast-paced combat.
+- [Stickman Games](https://arcadiagames.app/category/stickman): Stickman duels, archery, and ragdoll physics battles.
+- [Battle .io Games](https://arcadiagames.app/category/io): Live multiplayer .io arenas like Slither Dragon.io and Holecraft.io.
+- [Puzzle & Brain Games](https://arcadiagames.app/category/puzzle): Sort puzzles, mahjong, merge games, and logic challenges like Fish Sort Puzzle and Piece of Cake: Merge & Bake.
+- [Arcade Games](https://arcadiagames.app/category/arcade): Fast reflex classics and retro coin-op style HTML5 games.
+- [Adventure Games](https://arcadiagames.app/category/adventure): Exploration, story, RPG, obby parkour, and escape rooms.
+- [Simulation Games](https://arcadiagames.app/category/simulation): Tycoon builders, farm management, cooking, and life sims.
+- [Sports Games](https://arcadiagames.app/category/sports): Online soccer, basketball, archery, golf, and arcade sports.
+- [Board & Strategy Games](https://arcadiagames.app/category/board): Online chess, solitaire, mahjong classics like Mahjong Classic, and card strategy.
+- [Clicker & Idle Games](https://arcadiagames.app/category/clicker): Incremental upgrade and idle tycoon browser games.
+
+## Curated Collections
+- [Trending Now](https://arcadiagames.app/collection/trending-now): Most popular and top-rated browser games right now.
+- [Latest Games](https://arcadiagames.app/collection/latest-games): Newly added HTML5 and WebGL titles.
+- [Works on Chromebook](https://arcadiagames.app/collection/unblocked-hits): Lightweight browser games tested for Chromebooks and low-RAM laptops.
+- [3D WebGL Games](https://arcadiagames.app/collection/3d): Hardware-accelerated 3D action, shooters, and driving sims.
+- [2 Player Games](https://arcadiagames.app/collection/2-player): Local shared-keyboard and split-screen games.
+- [Multiplayer Games](https://arcadiagames.app/collection/multiplayer): Real-time online multiplayer battles.
+- [Obby & Parkour](https://arcadiagames.app/collection/obby-parkour): 3D obstacle courses and rooftop runners.
+- [Drift & Stunts](https://arcadiagames.app/collection/drift-stunts): Ramp jumps and drift racing challenges.
+- [Sort Puzzles](https://arcadiagames.app/collection/sort-puzzle): Color, water, screw, and fish sorting games.
+- [Horror & Escape](https://arcadiagames.app/collection/horror-escape): Room escape riddles and survival horror.
+- [Zombie Games](https://arcadiagames.app/collection/zombie): Undead shooter and survival waves.
+
+## Editorial Guides
+- [Best .io Games to Play in Your Browser (2026)](https://arcadiagames.app/guides/best-io-games)
+- [Best Sort & Brain Puzzle Games Online (2026)](https://arcadiagames.app/guides/best-sort-puzzle-games)
+- [Best 3D WebGL Browser Games (2026)](https://arcadiagames.app/guides/best-3d-browser-games)
+- [Best Browser Games for Chromebook (No Download)](https://arcadiagames.app/guides/games-for-chromebook)
+- [Best Games Like Fish Sort Puzzle Online (2026)](https://arcadiagames.app/guides/games-like-fish-sort-puzzle)
+- [Best Games Like Hole.io to Play in Browser (2026)](https://arcadiagames.app/guides/games-like-hole-io)
+- [Best 2 Player Browser Games on One Keyboard (2026)](https://arcadiagames.app/guides/best-2-player-browser-games)
+- [Best Free Chess & Classic Board Games Online (2026)](https://arcadiagames.app/guides/best-free-chess-and-board-games)
+- [Best Online Car & Driving Games in Browser (2026)](https://arcadiagames.app/guides/best-car-driving-games)
+- [Best Free Sniper Games to Play Online (2026)](https://arcadiagames.app/guides/best-sniper-games-online)
+- [Fish Sort Puzzle Tips: How to Beat Hard Aquarium Levels (2026)](https://arcadiagames.app/guides/fish-sort-puzzle-tips)
+
+## Official Channels & Contact
+- Website: https://arcadiagames.app
+- YouTube: https://www.youtube.com/@arcadiagamesapp
+- Instagram: https://www.instagram.com/arcadiagames.app/
+- Contact / DMCA: contact@arcadiagames.app

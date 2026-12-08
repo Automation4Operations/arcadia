@@ -70,7 +70,7 @@ export const getAllCategories = unstable_cache(
     }));
   },
   ["all-categories"],
-  { revalidate: 3600 },
+  { revalidate: 86400 },
 );
 
 // Only the categories that should appear in menus, chips and homepage rows

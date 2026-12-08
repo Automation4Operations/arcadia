@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, getGuideBySlug } from "@/lib/guidesData";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const SITE = "https://arcadiagames.app";
 

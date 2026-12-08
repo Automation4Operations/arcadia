@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
 
-/** Exact number of published games (cached 1h). */
+/** Exact number of published games (cached 24h). */
 export const getPublishedGameCount = unstable_cache(
   async (): Promise<number> => {
     try {
@@ -15,7 +15,7 @@ export const getPublishedGameCount = unstable_cache(
     }
   },
   ["published-game-count"],
-  { revalidate: 3600 },
+  { revalidate: 86400 },
 );
 
 /** Honest rounded label for Google text: 663 -> "650+". Returns "" if too small. */

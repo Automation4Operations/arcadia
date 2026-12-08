@@ -42,30 +42,27 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Params) {
   const { slug } = await params;
-  const { categories, category } = await load(slug);
+  const { category } = await load(slug);
   if (!category) notFound();
 
-  const games = await searchGames({ category: category.slug, limit: 120 });
-  const custom = CATEGORY_CONTENT[slug];
+  const content = CATEGORY_CONTENT[slug];
+  const games = await searchGames({ category: slug, take: 250 });
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        <header className="mb-6 bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-          <h1 className="text-3xl font-black text-amber-400 mb-2">
-            {custom?.h1 || `${category.name} Games`}
-          </h1>
-          <p className="text-slate-300 text-sm max-w-3xl leading-relaxed">
-            {custom?.intro || `Explore free online ${category.name.toLowerCase()} games. Play directly in your browser with no downloads.`}
-          </p>
-        </header>
-
-        <GameGrid games={games} title={`${category.name} Collection`} />
-
-        <div className="mt-8">
-          <AdBanner slot="category-bottom" format="horizontal" />
-        </div>
-      </div>
-    </main>
+    <div className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6">
+      <header className="fade-up mt-8">
+        <h1 className="font-display text-3xl font-black text-fg sm:text-4xl">
+          Play Free {category.name} Games Online
+        </h1>
+        <p className="mt-2 max-w-3xl text-mute">
+          {content
+            ? content.intro
+            : `Play free ${category.name.toLowerCase()} games online at Arcadia Games.`}{" "}
+          Choose from {games.length} free games with no downloads and no sign-up.
+        </p>
+      </header>
+      <AdBanner format="auto" className="my-6" />
+      <GameGrid title={`All ${category.name} Games`} games={games} leadFeatured={false} priorityFirst pageSize={24} />
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { getSupabase } from "@/lib/supabase";
 import { COLLECTIONS } from "@/lib/collections";
 import { GUIDES } from "@/lib/guidesData";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const BASE = "https://arcadiagames.app";
 

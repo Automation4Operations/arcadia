@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const label = roundedGameLabel(total);
 
   const title = label
-    ? `ArcadiaGames — Play ${label} Free Online Games | Arcadia Games`
-    : "ArcadiaGames — Free Online Browser Games | Arcadia Games";
+    ? `Arcadia Games — Play ${label} Free Online Games (ArcadiaGames.app)`
+    : "Arcadia Games — Free Online Browser Games (ArcadiaGames.app)";
   const description = `Play ${label || "hundreds of"} free online games on Arcadia Games (ArcadiaGames.app) — multiplayer .io games, action, brain puzzles, online chess, ludo, racing & 3D WebGL. No download!`;
 
   return {
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <header className="px-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="font-display text-xl font-black tracking-tight text-fg sm:text-2xl">
-            ArcadiaGames — Play {roundedGameLabel(total) || "900+"} Free Online Browser Games
+            ArcadiaGames (Arcadia Games) — Play {roundedGameLabel(total) || "900+"} Free Online Games
           </h1>
           <Link href="/games" className="text-xs font-bold text-arcade hover:underline">
             Browse {roundedGameLabel(total) || "900+"} Games →

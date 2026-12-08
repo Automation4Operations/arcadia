@@ -15,12 +15,18 @@ type ModeFilter = "all" | "mobile" | "pc" | "2player" | "multiplayer";
 type SortOption = "popular" | "rating" | "title" | "newest";
 
 export default function AllGamesExplorer({ initialGames, categories }: Props) {
+  const PAGE_SIZE = 40;
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
   const [selectedCat, setSelectedCat] = useState<string>("all");
   const [selectedMode, setSelectedMode] = useState<ModeFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("popular");
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [playedSlugs, setPlayedSlugs] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeTab, selectedCat, selectedMode, sortBy, searchQuery]);
 
   useEffect(() => {
     try {
@@ -215,11 +221,27 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
           <p className="mt-1 text-xs text-mute">Try clearing filters or search query.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {filteredGames.map((game, i) => (
-            <GameCard key={game.id} game={game} priority={i < 8} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {filteredGames.slice(0, visibleCount).map((game, i) => (
+              <GameCard key={game.id} game={game} priority={i < 8} />
+            ))}
+          </div>
+          {visibleCount < filteredGames.length && (
+            <div className="flex justify-center pt-4">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                className="inline-flex items-center gap-2 rounded-2xl bg-panel px-6 py-3 text-sm font-extrabold text-fg ring-1 ring-edge transition hover:bg-arcade hover:text-ink hover:ring-arcade cursor-pointer"
+              >
+                <span>Load More Games</span>
+                <span className="rounded-full bg-ink/70 px-2.5 py-0.5 text-xs text-mute">
+                  {filteredGames.length - visibleCount} left
+                </span>
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

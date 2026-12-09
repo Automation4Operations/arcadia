@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function ReviewsClient({ topGames }: Props) {
-  const [activeTab, setActiveTab] = useState<"played" | "unplayed">("played");
+  const [activeTab, setActiveTab] = useState<"played" | "unplayed">("unplayed");
   const [recentGames, setRecentGames] = useState<ReturnType<typeof readRecent>>([]);
 
   useEffect(() => {

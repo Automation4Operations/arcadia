@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdBanner from "@/components/AdBanner";
 import { GUIDES } from "@/lib/guidesData";
 
 export const revalidate = 86400;
@@ -53,6 +54,8 @@ export default function GuidesIndexPage() {
           </Link>
         ))}
       </div>
+
+      <AdBanner format="auto" className="my-6" />
     </div>
   );
 }

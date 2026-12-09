@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 text-fg">
+    <div className="mx-auto max-w-4xl px-4 py-10 text-fg">
       <div className="rounded-3xl bg-panel p-6 sm:p-8 ring-1 ring-edge shadow-2xl space-y-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-arcade/15 px-3.5 py-1 text-xs font-extrabold text-arcade ring-1 ring-arcade/30">
           🔒 Privacy &amp; Cookie Policy
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-fg">
           Privacy Policy &amp; Cookie Policy
         </h1>
-        <p className="text-xs text-mute">Last updated: November 30, 2026</p>
+        <p className="text-xs text-mute">Last updated: December 9, 2026</p>
 
         <p className="text-sm text-mute leading-relaxed">
           At <strong className="text-fg">Arcadia Games (https://arcadiagames.app)</strong>, protecting your privacy is
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           </h2>
           <p className="text-sm text-mute leading-relaxed">
             We partner with <strong className="text-fg">Google AdSense</strong> and authorized HTML5 game distribution
-            networks (such as GameMonetize) to keep Arcadia Games 100% free to play:
+            networks (including Playgama and GameMonetize) to keep Arcadia Games 100% free to play:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-mute leading-relaxed">
             <li>
@@ -145,6 +145,6 @@ export default function PrivacyPage() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

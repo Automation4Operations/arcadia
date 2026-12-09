@@ -31,7 +31,7 @@ export const GUIDES: GuideEntry[] = [
       "Our picks of the best free .io multiplayer browser games in 2026 — instant arenas, zero downloads, tested on PC and mobile.",
     h1: "Best .io Games to Play in Your Browser (2026)",
     quickSummary:
-      "The best free .io browser games on ArcadiaGames.app in 2026 are Slither Dragon.io, BattleDudes.io, Holecraft.io, and Yolk Ops Egg Arena. All run instantly in HTML5/WebGL with zero downloads on PC, Chromebook, and mobile.",
+      "The best free .io browser games on ArcadiaGames.app in 2026 are Slither Dragon.io, Murder.io, Holecraft.io, and Yolk Ops Egg Arena. All run instantly in HTML5/WebGL with zero downloads on PC, Chromebook, and mobile.",
     intro:
       "Fast-paced .io arena games let you jump straight into live multiplayer battles in seconds with zero downloads. Below are our top tested .io games on Arcadia Games across battle royale, survival, and arcade arenas.",
     updatedAt: "2026-11-28",
@@ -46,11 +46,11 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Slither-style arcade fans",
       },
       {
-        title: "BattleDudes.io",
-        slug: "battledudes-io-10057",
+        title: "Murder.io",
+        slug: "murder-io-5267",
         category: "Battle .io",
-        summary: "Top-down multiplayer shooter with destructible cover, vehicles, and quick respawns.",
-        bestFor: "Fast 2D shooter squads",
+        summary: "Stealthy multiplayer betrayal arena with quick rounds, sneaky eliminations, and detective chases.",
+        bestFor: "Quick stealth .io matches",
       },
       {
         title: "Holecraft.io",
@@ -113,8 +113,8 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Quick logic breaks",
       },
       {
-        title: "Color Screw 3D",
-        slug: "color-screw-3d-76426",
+        title: "Screw Sort 3D",
+        slug: "screw-sort-3d",
         category: "3D Sort Puzzle",
         summary: "Rotate 3D structures, unscrew colorful bolts, and sort them into matching boxes.",
         bestFor: "Tactile 3D spatial puzzles",
@@ -151,23 +151,23 @@ export const GUIDES: GuideEntry[] = [
       "Explore top free 3D WebGL browser games on Arcadia Games — instant 3D racing, survival, and arcade action with zero installation.",
     h1: "Best 3D WebGL Browser Games (2026)",
     quickSummary:
-      "Top free 3D WebGL browser games on ArcadiaGames.app include Snow Rush 3D, Color Screw 3D, Wobble It, and Rooftop Shooters. They load directly in Chrome, Edge, and Safari with zero installation.",
+      "Top free 3D WebGL browser games on ArcadiaGames.app include Snow Rush 3D, Screw Sort 3D, Wobble It, and Rooftop Shooters. They load directly in Chrome, Edge, and Safari with zero installation.",
     intro:
       "Modern WebGL brings smooth 3D graphics straight into Chrome, Edge, and Safari without installing gigabytes of files. Here are our top-performing 3D browser games that load fast and play cleanly.",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-09",
     categoryHref: "/collection/3d",
     categoryLabel: "Browse All 3D Games",
     picks: [
       {
         title: "Snow Rush 3D",
-        slug: "snow-rush-3d-86037",
+        slug: "snow-rush-3d",
         category: "3D Arcade / Racing",
         summary: "High-speed downhill sledding through pine trees, ramps, and icy hazards.",
         bestFor: "Fast reflex runs",
       },
       {
-        title: "Color Screw 3D",
-        slug: "color-screw-3d-76426",
+        title: "Screw Sort 3D",
+        slug: "screw-sort-3d",
         category: "3D Puzzle",
         summary: "360-degree rotating mechanical bolt-sorting challenges with realistic physics.",
         bestFor: "3D puzzle solvers",
@@ -210,23 +210,23 @@ export const GUIDES: GuideEntry[] = [
       "Free HTML5 browser games that run smoothly on Chromebook and low-end laptops — zero downloads, fast loading, keyboard and trackpad friendly.",
     h1: "Best Browser Games for Chromebook (No Download)",
     quickSummary:
-      "The best free HTML5 games that run smoothly on Chromebook with zero downloads are Protect My Dog, Tidy Bot, Prison Escape, and Stickman Kombat 2D on ArcadiaGames.app. They require no Play Store apps and run cleanly on 4GB RAM laptops.",
+      "The best free HTML5 games that run smoothly on Chromebook with zero downloads are Dogs vs Aliens, Card Sort: Challenge, Prison Escape, and Stickman Bow Clash on ArcadiaGames.app. They require no Play Store apps and run cleanly on 4GB RAM laptops.",
     intro:
       "Chromebooks are built for the web, so lightweight HTML5 games are the best way to play without filling up storage or installing Android APKs. These picks load quickly on school or home Chromebooks.",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-09",
     categoryHref: "/collection/unblocked-hits",
     categoryLabel: "Browse Chromebook Collection",
     picks: [
       {
-        title: "Protect My Dog",
-        slug: "protect-my-dog-38346",
-        category: "Puzzle",
-        summary: "Draw quick protective barriers with a trackpad or touchscreen.",
+        title: "Dogs vs Aliens",
+        slug: "dogs-vs-aliens",
+        category: "Puzzle / Action",
+        summary: "Quick-thinking arcade defense rounds playable smoothly with a trackpad or touchscreen.",
         bestFor: "Trackpad & touch play",
       },
       {
-        title: "Tidy Bot",
-        slug: "tidy-bot-87701",
+        title: "Card Sort: Challenge",
+        slug: "card-sort-challenge",
         category: "Puzzle / Casual",
         summary: "Lightweight sorting and organizing levels with zero lag.",
         bestFor: "Low-RAM Chromebooks",
@@ -239,11 +239,11 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Quick 5-minute breaks",
       },
       {
-        title: "Stickman Kombat 2D",
-        slug: "stickman-kombat-2d-88268",
+        title: "Stickman Bow Clash",
+        slug: "stickman-bow-clash",
         category: "Stickman / Action",
-        summary: "Crisp 2D keyboard combat that doesn't require a dedicated GPU.",
-        bestFor: "Keyboard action",
+        summary: "Crisp stickman archery duels that run cleanly without a dedicated GPU.",
+        bestFor: "Keyboard & mouse action",
       },
     ],
     tips: [
@@ -257,7 +257,7 @@ export const GUIDES: GuideEntry[] = [
       },
       {
         q: "Can I use a Chromebook trackpad?",
-        a: "Yes! Puzzle and drawing games like Protect My Dog and Fish Sort Puzzle are great with a trackpad.",
+        a: "Yes! Puzzle and sorting games like Fish Sort Puzzle and Card Sort: Challenge are great with a trackpad.",
       },
     ],
   },
@@ -266,13 +266,13 @@ export const GUIDES: GuideEntry[] = [
     title: "Best Games Like Fish Sort Puzzle Online (2026)",
     seoTitle: "Best Games Like Fish Sort Puzzle Online (2026) | Arcadia Games",
     metaDescription:
-      "Love Fish Sort Puzzle? Play free browser games like Fish Sort Puzzle — Jewel Loop Color Sort, Color Screw 3D, Dream Room, and Candy Match Pop with no download.",
+      "Love Fish Sort Puzzle? Play free browser games like Fish Sort Puzzle — Jewel Loop Color Sort, Screw Sort 3D, Mansion Design - Match 3, and Candy Match Pop with no download.",
     h1: "Best Games Like Fish Sort Puzzle to Play Online",
     quickSummary:
-      "If you enjoy Fish Sort Puzzle, the closest free browser games on ArcadiaGames.app are Jewel Loop Color Sort, Color Screw 3D, Dream Room: Arrangement of Objects, and Candy Match Pop — all offering calm, no-timer sorting and matching in your browser.",
+      "If you enjoy Fish Sort Puzzle, the closest free browser games on ArcadiaGames.app are Jewel Loop Color Sort, Screw Sort 3D, Mansion Design - Match 3, and Candy Match Pop — all offering calm sorting and matching in your browser.",
     intro:
       "Fish Sort Puzzle is one of the most popular relaxing sorting games on Arcadia Games. If you finished your favorite levels and want more satisfying color-matching and organizing puzzles, these tested browser games deliver the same calm brain challenge with zero downloads.",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-09",
     categoryHref: "/collection/sort-puzzle",
     categoryLabel: "Browse All Sort Puzzles",
     picks: [
@@ -291,18 +291,18 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Direct Fish Sort alternative",
       },
       {
-        title: "Color Screw 3D",
-        slug: "color-screw-3d-76426",
+        title: "Screw Sort 3D",
+        slug: "screw-sort-3d",
         category: "3D Sort Puzzle",
         summary: "Unscrew matching colored bolts into 3-slot trays with tactile 3D physics.",
         bestFor: "3D sorting fans",
       },
       {
-        title: "Dream Room: Arrangement of Objects",
-        slug: "dream-room-arrangement-of-objects-88556",
-        category: "Organizing Puzzle",
-        summary: "Cozy room-tidying puzzle where every piece of furniture snaps neatly into place.",
-        bestFor: "Stress-free organizing",
+        title: "Mansion Design - Match 3",
+        slug: "mansion-design--match-3",
+        category: "Match & Design Puzzle",
+        summary: "Relaxing match-3 levels paired with room restoration and cozy interior decorating.",
+        bestFor: "Stress-free matching & decorating",
       },
     ],
     tips: [
@@ -313,7 +313,7 @@ export const GUIDES: GuideEntry[] = [
     faqs: [
       {
         q: "Are there games like Fish Sort Puzzle with no download?",
-        a: "Yes — Jewel Loop Color Sort and Color Screw 3D play directly in your browser on ArcadiaGames.app with zero downloads.",
+        a: "Yes — Jewel Loop Color Sort and Screw Sort 3D play directly in your browser on ArcadiaGames.app with zero downloads.",
       },
       {
         q: "Is Fish Sort Puzzle free on mobile?",
@@ -385,13 +385,13 @@ export const GUIDES: GuideEntry[] = [
     title: "Best 2 Player Browser Games on One Keyboard (2026)",
     seoTitle: "Best 2 Player Browser Games on One Keyboard (2026) | Arcadia Games",
     metaDescription:
-      "Play free 2 player browser games with a friend on one keyboard or online — Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Steal Car Duel.",
+      "Play free 2 player browser games with a friend on one keyboard or online — Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Drifting Car Master.",
     h1: "Best 2 Player Browser Games to Play With a Friend",
     quickSummary:
-      "The best free 2 player browser games on ArcadiaGames.app are Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Steal Car Duel. Share one keyboard on a laptop or challenge opponents online with zero downloads.",
+      "The best free 2 player browser games on ArcadiaGames.app are Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Drifting Car Master. Share one keyboard on a laptop or challenge opponents online with zero downloads.",
     intro:
-      "Sharing one keyboard or facing off in a quick 1v1 match is one of the fastest ways to have fun with a friend in Chrome. These 2-player games run smoothly on laptops, desktops, and Chromebooks with zero setup.",
-    updatedAt: "2026-11-28",
+      "Sharing one keyboard or facing off in a quick 1v1 match is one of the fastest ways to have fun with a friend in Chrome. These 2-player and competitive games run smoothly on laptops, desktops, and Chromebooks with zero setup.",
+    updatedAt: "2026-12-09",
     categoryHref: "/collection/2-player",
     categoryLabel: "Browse All 2-Player Games",
     picks: [
@@ -417,11 +417,11 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Classic 2-player strategy",
       },
       {
-        title: "Steal Car Duel",
-        slug: "steal-car-duel-38376",
-        category: "2-Player Driving",
-        summary: "Head-to-head car arena challenges built for competitive two-player sessions.",
-        bestFor: "Competitive driving duels",
+        title: "Drifting Car Master",
+        slug: "drifting-car-master",
+        category: "Competitive Driving",
+        summary: "High-speed drift challenges to beat your friend's lap records turn by turn.",
+        bestFor: "Competitive driving runs",
       },
     ],
     tips: [
@@ -503,40 +503,40 @@ export const GUIDES: GuideEntry[] = [
     title: "Best Online Car & Driving Games in Browser (2026)",
     seoTitle: "Best Online Car & Driving Games in Browser (2026) | Arcadia Games",
     metaDescription:
-      "Play the best free online car driving games with no download — MR Racer Car Racing, Mega Ramp Car Stunts, Classic Car Driving, and 4x4 Offroad Jeep.",
+      "Play the best free online car driving games with no download — MR RACER Stunt Mania, Car Crash: Mountain Stunts 3D, StreetRacer, and Offroad Jeep Driving.",
     h1: "Best Online Car & Driving Games to Play Free",
     quickSummary:
-      "The best free online car driving games on ArcadiaGames.app in 2026 are MR Racer Car Racing, Mega Ramp Car Stunts GT Racing, Classic Car Driving Game, and 4x4 Offroad Jeep Driving. All run smoothly in Chrome, Edge, and Safari with zero downloads.",
+      "The best free online car driving games on ArcadiaGames.app in 2026 are MR RACER Stunt Mania, Car Crash: Mountain Stunts 3D, StreetRacer: Realistic Destruction, and Offroad Jeep Driving Mountain Climb. All run smoothly in Chrome, Edge, and Safari with zero downloads.",
     intro:
-      "Whether you want high-speed highway traffic racing, mega-ramp stunts, realistic parking, or offroad 4x4 climbing, browser driving games deliver instant 3D action with WASD or arrow keys. Here are our top tested car driving picks.",
-    updatedAt: "2026-11-30",
+      "Whether you want high-speed highway traffic racing, mega-ramp stunts, realistic street driving, or offroad 4x4 climbing, browser driving games deliver instant 3D action with WASD or arrow keys. Here are our top tested car driving picks.",
+    updatedAt: "2026-12-09",
     categoryHref: "/category/driving",
-    categoryLabel: "Browse All 99 Driving Games",
+    categoryLabel: "Browse All Driving Games",
     picks: [
       {
-        title: "MR Racer Car Racing",
-        slug: "mr-racer-car-racing-59196",
+        title: "MR RACER Stunt Mania",
+        slug: "mr-racer-stunt-mania",
         category: "3D Car Racing",
-        summary: "100 challenge levels, chase mode, and supercar upgrades through dense highway traffic.",
-        bestFor: "Highway traffic & career racing",
+        summary: "High-speed arcade traffic racing, ramp stunts, and supercar upgrades right in your browser.",
+        bestFor: "Highway traffic & stunt racing",
       },
       {
-        title: "Mega Ramp Car Stunts GT Racing",
-        slug: "mega-ramp-car-stunts-gt-racing",
+        title: "Car Crash: Mountain Stunts 3D",
+        slug: "car-crash-mountain-stunts-3d",
         category: "Stunt Driving",
-        summary: "Launch GT supercars off sky-high ramps and stick precision rooftop landings.",
+        summary: "Launch cars down steep mountain ramps with realistic crash physics and big air tricks.",
         bestFor: "Mega-ramp stunt fans",
       },
       {
-        title: "Classic Car Driving Game",
-        slug: "classic-car-driving-game-87010",
+        title: "StreetRacer: Realistic Destruction",
+        slug: "streetracer-realistic-destruction",
         category: "Driving Sim",
-        summary: "Smooth city steering, braking, and realistic vehicle handling without heavy installs.",
-        bestFor: "Realistic free-roam driving",
+        summary: "Smooth street steering, braking, and realistic vehicle damage without heavy installs.",
+        bestFor: "Realistic street driving",
       },
       {
-        title: "4x4 Offroad Jeep Driving",
-        slug: "4x4-offroad-jeep-driving-36358",
+        title: "Offroad Jeep Driving Mountain Climb",
+        slug: "offroad-jeep-driving-mountain-climb",
         category: "Offroad 4x4",
         summary: "Climb steep muddy trails and rocky hills in heavy-duty offroad jeeps.",
         bestFor: "Offroad & hill-climb fans",
@@ -562,13 +562,13 @@ export const GUIDES: GuideEntry[] = [
     title: "Best Free Sniper Games to Play Online (2026)",
     seoTitle: "Best Free Sniper Games to Play Online (2026) | Arcadia Games",
     metaDescription:
-      "Play free sniper games online with no download — Stickman Sniper Tap to Kill, Sniper Shooter 3D, Sniper: Silent Ridge, and Breach Ops on Arcadia Games.",
+      "Play free sniper games online with no download — Stickman Sniper Tap to Kill, Hidden Sniper: Camo Hunter 3D, Sniper: Silent Ridge, and RIVALS FPS on Arcadia Games.",
     h1: "Best Free Sniper Games to Play Online",
     quickSummary:
-      "The best free sniper games you can play online with no download on ArcadiaGames.app are Stickman Sniper: Tap to Kill, Sniper Shooter 3D, Sniper: Silent Ridge, and Breach Ops. Aim with your mouse or touchscreen directly in the browser.",
+      "The best free sniper games you can play online with no download on ArcadiaGames.app are Stickman Sniper: Tap to Kill, Hidden Sniper: Camo Hunter 3D, Sniper: Silent Ridge, and RIVALS FPS: Online Shooter. Aim with your mouse or touchscreen directly in the browser.",
     intro:
       "Precision sniper browser games reward patience, steady aim, and smart target priority. From classic stickman sniper missions to 3D long-range tactical scopes, these picks launch in seconds with zero installation.",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-09",
     categoryHref: "/category/shooting",
     categoryLabel: "Browse All Shooting Games",
     picks: [
@@ -580,10 +580,10 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Stickman sniper fans",
       },
       {
-        title: "Sniper Shooter 3D",
-        slug: "sniper-shooter-3d-87435",
+        title: "Hidden Sniper: Camo Hunter 3D",
+        slug: "hidden-sniper-camo-hunter-3d",
         category: "3D Sniper",
-        summary: "Zoom in with your scope and eliminate targets cleanly across urban vantage points.",
+        summary: "Spot camouflaged targets with your scope and make clean long-distance shots.",
         bestFor: "3D scope precision",
       },
       {
@@ -594,11 +594,11 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Tactical stealth missions",
       },
       {
-        title: "Breach Ops",
-        slug: "breach-ops-38369",
-        category: "Tactical Shooter",
-        summary: "Fast tactical room-clearing and precision aim challenges.",
-        bestFor: "Close-quarters precision",
+        title: "RIVALS FPS: Online Shooter",
+        slug: "rivals-fps-online-shooter",
+        category: "Tactical FPS",
+        summary: "Fast online tactical shooting duels with precision aim challenges.",
+        bestFor: "Competitive FPS aim",
       },
     ],
     tips: [
@@ -646,8 +646,8 @@ export const GUIDES: GuideEntry[] = [
         bestFor: "Next puzzle after Fish Sort",
       },
       {
-        title: "Color Screw 3D",
-        slug: "color-screw-3d-76426",
+        title: "Screw Sort 3D",
+        slug: "screw-sort-3d",
         category: "3D Sort Puzzle",
         summary: "Same 3-slot tray management rule applied to rotating 3D bolt structures.",
         bestFor: "3-slot tray strategy fans",

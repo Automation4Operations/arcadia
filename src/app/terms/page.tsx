@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 text-fg">
+    <div className="mx-auto max-w-4xl px-4 py-10 text-fg">
       <div className="rounded-3xl bg-panel p-6 sm:p-8 ring-1 ring-edge shadow-2xl space-y-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-sun/15 px-3.5 py-1 text-xs font-extrabold text-sun ring-1 ring-sun/30">
           📜 Terms of Service
@@ -19,7 +19,7 @@ export default function TermsPage() {
         <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-fg">
           Terms of Service
         </h1>
-        <p className="text-xs text-mute">Last updated: November 30, 2026</p>
+        <p className="text-xs text-mute">Last updated: December 9, 2026</p>
 
         <p className="text-sm text-mute leading-relaxed">
           By accessing or playing games on <strong className="text-fg">Arcadia Games (https://arcadiagames.app)</strong>,
@@ -38,7 +38,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="font-display text-xl font-extrabold text-fg">2. Intellectual Property &amp; Third-Party Games</h2>
           <p className="text-sm text-mute leading-relaxed">
-            Third-party games hosted or embedded via authorized publisher feeds (including GameMonetize) remain the
+            Third-party games hosted or embedded via authorized publisher feeds (including Playgama and GameMonetize) remain the
             intellectual property of their respective developers and publishers. If you are a copyright owner and wish to
             request removal of any content, please visit our{" "}
             <Link href="/about" className="text-arcade underline">
@@ -84,6 +84,6 @@ export default function TermsPage() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

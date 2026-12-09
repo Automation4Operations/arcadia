@@ -309,6 +309,12 @@ function NavbarInner({ categories = [] }: NavbarProps) {
                 🎮 Games
               </Link>
               <Link
+                href="/guides"
+                className="rounded-xl px-2.5 py-2 hover:text-fg hover:bg-panel transition whitespace-nowrap"
+              >
+                📘 Guides
+              </Link>
+              <Link
                 href="/scores"
                 className="rounded-xl px-2.5 py-2 hover:text-fg hover:bg-panel transition whitespace-nowrap"
               >

@@ -169,9 +169,6 @@ export default async function GamePage({ params }: Params) {
           }}
         />
 
-        {/* AdSense Leaderboard Slot */}
-        <AdBanner format="horizontal" className="my-6" />
-
         {/* Title + stats */}
         <header className="mt-6">
           <h1 className="font-display text-2xl font-bold text-fg sm:text-4xl">{game.title}</h1>
@@ -208,16 +205,57 @@ export default async function GamePage({ params }: Params) {
           <section className="rounded-2xl bg-panel/70 p-5 ring-1 ring-edge">
             <h2 className="mb-2 font-display text-lg font-bold text-fg">About {game.title}</h2>
             <p className="text-sm leading-relaxed text-fg/85">
-              {game.instructions ? cleanCardExcerpt(game.description, 420) : cleanText(game.description)}
+              {cleanCardExcerpt(cleanText(game.description), 1200)}
             </p>
           </section>
           {game.instructions && (
             <section className="rounded-2xl bg-panel/70 p-5 ring-1 ring-edge">
               <h2 className="mb-2 font-display text-lg font-bold text-fg">How to play</h2>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-fg/85">{game.instructions}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-fg/85">{cleanText(game.instructions)}</p>
             </section>
           )}
         </div>
+
+        {/* Original Editorial Context & Player Guide */}
+        <section className="mt-5 rounded-2xl bg-panel/60 p-5 ring-1 ring-edge space-y-3">
+          <h2 className="font-display text-base font-bold text-fg">
+            Arcadia Review &amp; Playing Tips for {game.title}
+          </h2>
+          <p className="text-xs leading-relaxed text-mute">
+            {game.title} is part of our curated{" "}
+            <Link href={categoryUrl} className="font-semibold text-arcade hover:underline">
+              {game.category.name} Games
+            </Link>{" "}
+            collection on ArcadiaGames.app. Every title is reviewed before listing to verify instant HTML5/WebGL browser compatibility across Windows, Mac, Chromebook, iPhone, and Android without external app downloads or mandatory in-game signups.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3 text-xs">
+            <div className="rounded-xl bg-ink/60 p-3 ring-1 ring-edge">
+              <p className="font-bold text-fg">🎯 Controls &amp; View</p>
+              <p className="mt-1 text-mute">
+                Use Fullscreen or Lights Off in the player bar above for distraction-free focus and responsive keyboard/touch support.
+              </p>
+            </div>
+            <div className="rounded-xl bg-ink/60 p-3 ring-1 ring-edge">
+              <p className="font-bold text-fg">☁️ Progress &amp; XP</p>
+              <p className="mt-1 text-mute">
+                Plays automatically award Arcadia XP and streaks locally—or sign in for free to sync your progress across devices.
+              </p>
+            </div>
+            <div className="rounded-xl bg-ink/60 p-3 ring-1 ring-edge">
+              <p className="font-bold text-fg">📘 Strategy Guides</p>
+              <p className="mt-1 text-mute">
+                Looking for winning tips? Explore our{" "}
+                <Link href="/guides" className="font-semibold text-arcade hover:underline">
+                  Browser Gaming Guides
+                </Link>{" "}
+                for tested picks and walkthrough advice.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* AdSense Leaderboard Slot cleanly separated below editorial content */}
+        <AdBanner format="horizontal" className="my-6" />
 
         {/* Tags */}
         {game.tags.length > 0 && (

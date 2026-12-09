@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import AdBanner from "@/components/AdBanner";
 
 export default function SignUpPage() {
   const { user, signInWithEmail, signUpWithEmail, signInWithGoogle, signOut, loading } = useAuth();
@@ -229,8 +228,6 @@ export default function SignUpPage() {
           )}
         </div>
       </div>
-
-      <AdBanner format="auto" className="my-6" />
     </main>
   );
 }

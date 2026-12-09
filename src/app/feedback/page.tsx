@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AdBanner from "@/components/AdBanner";
 import GameComments from "@/components/GameComments";
 
 export const metadata: Metadata = {
@@ -52,9 +51,9 @@ export default function FeedbackPage() {
         </p>
       </header>
 
-      <AdBanner format="auto" className="my-6" />
-
-      <GameComments slug={null} heading="Community feedback" />
+      <div className="mt-6">
+        <GameComments slug={null} heading="Community feedback" />
+      </div>
     </div>
   );
 }

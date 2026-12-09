@@ -12,6 +12,7 @@ import {
 } from "@/lib/queries";
 import { getPublishedGameCount, roundedGameLabel } from "@/lib/stats";
 import { TRENDING_TAGS, TRENDING_QUOTES, RESTRUCTURED_CATEGORY_META } from "@/lib/seoData";
+import { GUIDES } from "@/lib/guidesData";
 
 export const revalidate = 86400;
 
@@ -309,6 +310,33 @@ export default async function HomePage() {
             <Link href="/collection/3d" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">🧊 3D WebGL Games</Link>
             <Link href="/guides" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-mute ring-1 ring-edge hover:text-arcade hover:ring-arcade">📘 Gaming Guides</Link>
             <Link href="/games" className="rounded-xl bg-ink px-3 py-1.5 font-semibold text-arcade ring-1 ring-arcade/40 hover:bg-arcade hover:text-ink">🎮 Full Games Directory</Link>
+          </div>
+        </div>
+
+        <div className="border-t border-edge pt-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-lg font-extrabold text-fg">
+              📘 Featured Editorial Gaming Guides
+            </h2>
+            <Link href="/guides" className="text-xs font-bold text-arcade hover:underline">
+              All {GUIDES.length} Guides →
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {GUIDES.slice(0, 4).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="group rounded-2xl bg-ink/80 p-4 ring-1 ring-edge transition hover:ring-arcade"
+              >
+                <p className="text-xs font-bold text-fg group-hover:text-arcade line-clamp-2">
+                  {guide.title}
+                </p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-mute line-clamp-2">
+                  {guide.intro}
+                </p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

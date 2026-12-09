@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="rounded-2xl bg-ink p-4 ring-1 ring-edge">
             <h2 className="font-display text-sm font-bold text-arcade">Authorized Game Feeds</h2>
             <p className="mt-1 text-xs text-mute">
-              Games are embedded through authorized HTML5 distribution partners such as GameMonetize.
+              Games are curated and embedded through authorized HTML5 publishing partners including Playgama and GameMonetize.
             </p>
           </div>
           <div className="rounded-2xl bg-ink p-4 ring-1 ring-edge">
@@ -52,11 +52,28 @@ export default function AboutPage() {
 
         <div className="space-y-3">
           <h2 className="font-display text-xl font-extrabold text-fg">
+            Editorial Curation &amp; Quality Standards
+          </h2>
+          <p className="text-sm text-mute leading-relaxed">
+            Unlike automated link dumps, Arcadia Games actively audits every listed game for browser compatibility,
+            mobile touch responsiveness, fast loading performance, and instant guest access without third-party signup
+            walls. Our team also publishes original{" "}
+            <Link href="/guides" className="text-arcade underline">
+              browser gaming guides, controls tips, and strategy walkthroughs
+            </Link>{" "}
+            to help players find and master the best games in each category.
+          </p>
+        </div>
+
+        <hr className="border-edge" />
+
+        <div className="space-y-3">
+          <h2 className="font-display text-xl font-extrabold text-fg">
             Intellectual Property &amp; DMCA Takedown Notice
           </h2>
           <p className="text-sm text-mute leading-relaxed">
-            All games published on Arcadia Games are embedded via an authorized distribution feed (GameMonetize.com) and
-            remain the copyrighted property of their respective creators and studios.
+            All third-party games published on Arcadia Games are embedded via authorized distribution feeds (including
+            Playgama and GameMonetize) and remain the copyrighted property of their respective creators and studios.
           </p>
           <p className="text-sm text-mute leading-relaxed">
             Arcadia Games respects the intellectual property rights of others and complies with the Digital Millennium

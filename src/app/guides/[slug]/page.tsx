@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AdBanner from "@/components/AdBanner";
 import { GUIDES, getGuideBySlug } from "@/lib/guidesData";
 
 export const revalidate = 86400;
@@ -180,6 +181,9 @@ export default async function GuideDetailPage({ params }: Params) {
           ))}
         </ul>
       </section>
+
+      {/* Quick Tips */}
+      <AdBanner format="auto" className="my-6" />
 
       {/* FAQs */}
       {guide.faqs.length > 0 && (

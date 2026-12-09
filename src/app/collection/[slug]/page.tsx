@@ -107,7 +107,6 @@ export default async function CollectionPage({ params }: Params) {
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-mute">{col.intro}</p>
       </header>
-      <AdBanner format="auto" className="my-6" />
 
       {games.length === 0 ? (
         <p className="mt-10 text-center text-sm text-mute">No games in this collection yet. Check back soon!</p>
@@ -129,6 +128,8 @@ export default async function CollectionPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <AdBanner format="auto" className="my-8" />
 
       <section className="mt-12">
         <h2 className="mb-3 font-display text-lg font-bold text-fg">More collections</h2>

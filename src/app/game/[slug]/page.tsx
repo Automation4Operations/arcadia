@@ -272,14 +272,14 @@ export default async function GamePage({ params }: Params) {
 
         {/* Mobile/tablet related games */}
         <div className="mt-8 lg:hidden">
-          <MoreLikeThis games={more} categorySlug={game.category.slug} categoryName={game.category.name} />
+          <MoreLikeThis games={more}  />
         </div>
       </article>
 
       {/* Desktop sticky sidebar */}
       <aside className="hidden lg:block">
         <div className="sticky top-20 space-y-6">
-          <MoreLikeThis games={more} categorySlug={game.category.slug} categoryName={game.category.name} />
+          <MoreLikeThis games={more} />
           <AdBanner slot="3251073812" format="rectangle" className="min-h-[250px]" />
         </div>
       </aside>

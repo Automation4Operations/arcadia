@@ -213,25 +213,7 @@ export default async function GamePage({ params }: Params) {
           )}
         </div>
 
-        {/* Original Editorial Context & Player Guide */}
-        <section className="mt-5 rounded-2xl bg-panel/60 p-5 ring-1 ring-edge space-y-3">
-          <h2 className="font-display text-base font-bold text-fg">
-            Arcadia Review &amp; Playing Tips for {game.title}
-          </h2>
-          <p className="text-xs leading-relaxed text-mute">
-            {game.title} is part of our curated{" "}
-            <Link href={categoryUrl} className="font-semibold text-arcade hover:underline">
-              {game.category.name}
-            </Link>{" "}
-            collection at Arcadia Games. Every game on our platform runs directly in your browser using HTML5 or WebGL technology, meaning you get instant loading across Windows, Mac, Chromebook, iPhone, and Android without external app downloads or mandatory in-game signups.
-          </p>
-          <p className="text-xs leading-relaxed text-mute">
-            For the best experience in {game.title}, click the Fullscreen button on the player bar above to maximize your play area. If you are playing on a laptop or desktop, make sure hardware acceleration is enabled in your browser settings for smooth 60 FPS gameplay. On mobile devices, rotating to landscape mode often unlocks wider screen layouts and responsive keyboard/touch support.
-          </p>
-          <p className="text-xs leading-relaxed text-mute">
-            Enjoyed {game.title}? Give it a thumbs up above to help other players discover top-rated {game.category.name.toLowerCase()} titles, leave your tips or high scores in the comments below, or explore similar hand-picked games in the sidebar.
-          </p>
-        </section>
+       
 
         {/* Ad slot: below game info, clear of gameplay area */}
         <div className="mt-6">

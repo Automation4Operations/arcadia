@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcadia Games — Engineering Showcase &amp; Free HTML5 Browser Games Directory</title>
+  <meta
+    name="description"
+    content="Explore Arcadia Games (arcadiagames.app): 900+ curated HTML5 and 3D WebGL browser games built with Next.js 16, Cloudflare Workers, and Supabase."
+  />
+  <link rel="canonical" href="https://arcadiagames.app/" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --edge: #d8e1ee;
+      --fg: #0f172a;
+      --mute: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --sun: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0d16;
+        --panel: #121724;
+        --edge: #242d44;
+        --fg: #f1f5f9;
+        --mute: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --sun: #facc15;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 14px 40px -24px rgba(0, 0, 0, 0.25);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; }
+    .lead { margin: 0 0 22px; color: var(--mute); max-width: 720px; font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--edge);
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { text-decoration: none; opacity: 0.92; }
+    h2 { margin: 38px 0 14px; font-size: 1.35rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--mute); font-size: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--edge);
+      color: var(--mute);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Open Architecture &amp; Game Portal Showcase</span>
+      <h1>Arcadia Games (ArcadiaGames.app)</h1>
+      <p class="lead">
+        Play 900+ curated HTML5 and 3D WebGL browser games instantly on desktop, Chromebook,
+        and mobile — zero downloads, sandboxed playback, and optional cross-device Cloud Save
+        built with Next.js 16, Cloudflare Workers, and Supabase.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arcadiagames.app/">Launch Arcadia Games →</a>
+        <a class="btn" href="https://arcadiagames.app/games">Browse All 900+ Games</a>
+        <a class="btn" href="https://arcadiagames.app/guides">Read Gaming Guides</a>
+        <a class="btn" href="https://github.com/Automation4Operations/arcadia">GitHub Repository</a>
+      </div>
+    </section>
+
+    <h2>Browse Top Game Categories on ArcadiaGames.app</h2>
+    <section class="tags">
+      <a class="tag" href="https://arcadiagames.app/category/shooting">🔫 Shooting</a>
+      <a class="tag" href="https://arcadiagames.app/category/driving">🚗 Driving &amp; Racing</a>
+      <a class="tag" href="https://arcadiagames.app/category/action">⚔️ Action</a>
+      <a class="tag" href="https://arcadiagames.app/category/stickman">🥷 Stickman</a>
+      <a class="tag" href="https://arcadiagames.app/category/io">⚡ Battle .io</a>
+      <a class="tag" href="https://arcadiagames.app/category/puzzle">🧩 Puzzle &amp; Sort</a>
+      <a class="tag" href="https://arcadiagames.app/category/arcade">🕹️ Arcade</a>
+      <a class="tag" href="https://arcadiagames.app/category/adventure">🗺️ Adventure</a>
+      <a class="tag" href="https://arcadiagames.app/category/simulation">🏗️ Simulation</a>
+      <a class="tag" href="https://arcadiagames.app/category/sports">⚽ Sports</a>
+      <a class="tag" href="https://arcadiagames.app/category/board">♟️ Board &amp; Chess</a>
+      <a class="tag" href="https://arcadiagames.app/category/clicker">👆 Clicker</a>
+    </section>
+
+    <h2>Portal Architecture Highlights</h2>
+    <section class="grid">
+      <article class="card">
+        <h3>Next.js 16 + Cloudflare Workers</h3>
+        <p>App Router SSR/SSG deployed via OpenNext with React.cache query deduplication and lightweight paginated grids.</p>
+      </article>
+      <article class="card">
+        <h3>140x Smaller Thumbnails</h3>
+        <p>Automated WebP optimization via wsrv.nl turns ~1.8 MB game PNGs into ~12 KB WebP assets with native URL fallback.</p>
+      </article>
+      <article class="card">
+        <h3>Supabase Cloud Save &amp; RLS</h3>
+        <p>Row-level-secured profiles and per-game cloud saves sync guest localStorage XP, streaks, and levels across devices.</p>
+      </article>
+      <article class="card">
+        <h3>Curated Tested Guides</h3>
+        <p>Original guides cover Chromebook picks, sort puzzles, 3D WebGL hits, sniper challenges, and local 2-player games.</p>
+      </article>
+    </section>
+
+    <h2>Featured Guides &amp; Resources</h2>
+    <section class="grid">
+      <article class="card">
+        <h3><a href="https://arcadiagames.app/guides/games-for-chromebook">Best Browser Games for Chromebook</a></h3>
+        <p>Lightweight HTML5 picks tested on 4GB RAM school and home laptops with zero Play Store installs.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://arcadiagames.app/guides/best-sort-puzzle-games">Best Sort &amp; Brain Puzzle Games</a></h3>
+        <p>Relaxing sorting and logic puzzles including Fish Sort Puzzle, Jewel Loop Color Sort, and Screw Sort 3D.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://arcadiagames.app/guides/best-io-games">Best .io Multiplayer Arena Games</a></h3>
+        <p>Real-time browser multiplayer matches you can launch in one click on desktop or mobile.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 Arcadia Games — <a href="https://arcadiagames.app">arcadiagames.app</a></span>
+      <span>
+        <a href="https://arcadiagames.app/about">About &amp; DMCA</a> ·
+        <a href="https://arcadiagames.app/privacy">Privacy</a> ·
+        <a href="https://arcadiagames.app/terms">Terms</a> ·
+        <a href="https://www.youtube.com/@arcadiagamesapp">YouTube</a> ·
+        <a href="https://www.instagram.com/arcadiagames.app/">Instagram</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

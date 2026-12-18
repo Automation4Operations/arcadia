@@ -16,5 +16,11 @@
   ],
   "vars": {
     "SUPABASE_URL": "https://lbjyfamkklphtmiugthe.supabase.co"
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
   }
 }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import AdBanner from "@/components/AdBanner";
 import { GUIDES, getGuideBySlug } from "@/lib/guidesData";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 const SITE = "https://arcadiagames.app";
 

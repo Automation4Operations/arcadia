@@ -10,12 +10,7 @@ import { getMoreLikeThis } from "@/lib/gamePage";
 import { getSeededGameStats } from "@/lib/seedStats";
 import { formatCount, cleanCardExcerpt } from "@/lib/format";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  return [];
-}
+export const dynamic = "force-dynamic";
 
 const SITE = "https://arcadiagames.app";
 

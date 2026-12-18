@@ -1,6 +1,6 @@
 import { cache } from "react";
-import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
+import { createTtlCache } from "./ttlCache";
 
 export type GameCardData = {
   id: string;
@@ -57,7 +57,7 @@ function check<T>(res: { data: T | null; error: { message: string } | null }): T
   return res.data as T;
 }
 
-export const getAllCategories = unstable_cache(
+export const getAllCategories = createTtlCache(
   async (): Promise<CategoryItem[]> => {
     const rows = check(
       await getSupabase().from("categories").select("id,slug,name,icon,show_in_nav").order("sort_order"),
@@ -70,8 +70,7 @@ export const getAllCategories = unstable_cache(
       showInNav: r.show_in_nav !== false,
     }));
   },
-  ["all-categories"],
-  { revalidate: 86400 },
+  86_400_000,
 );
 
 // Only the categories that should appear in menus, chips and homepage rows

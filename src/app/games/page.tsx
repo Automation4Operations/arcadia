@@ -3,7 +3,7 @@ import { searchGames, getAllCategories } from "@/lib/queries";
 import AllGamesExplorer from "./AllGamesExplorer";
 import AdBanner from "@/components/AdBanner";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: "All Games Directory — Play 900+ Free Browser Games",

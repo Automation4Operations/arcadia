@@ -2,7 +2,7 @@ import { getSupabase } from "@/lib/supabase";
 import { COLLECTIONS } from "@/lib/collections";
 import { GUIDES } from "@/lib/guidesData";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 const BASE = "https://arcadiagames.app";
 
@@ -54,7 +54,7 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
     },
   });
 }

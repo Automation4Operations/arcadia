@@ -3,7 +3,7 @@ import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import { GUIDES } from "@/lib/guidesData";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: "Browser Gaming Guides & Curated Lists (2026)",

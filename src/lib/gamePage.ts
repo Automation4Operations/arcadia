@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
+import { createTtlCache } from "./ttlCache";
 
 export type MoreGame = {
   id: string;
@@ -51,33 +51,33 @@ export async function getGameVotes(slug: string): Promise<{ likeCount: number; d
   }
 }
 
-const getCategoryPool = unstable_cache(
+const getCategoryPool = createTtlCache(
   async (categoryId: string): Promise<MoreGame[]> => {
-    const { data } = await getSupabase()
+    const { data, error } = await getSupabase()
       .from("games")
       .select(MORE_COLUMNS)
       .eq("is_published", true)
       .eq("category_id", categoryId)
       .order("play_count", { ascending: false })
       .limit(41);
+    if (error) throw error;
     return (data ?? []).map(toMore);
   },
-  ["category-game-pool"],
-  { revalidate: 3600 },
+  3_600_000,
 );
 
-const getPopularPool = unstable_cache(
+const getPopularPool = createTtlCache(
   async (): Promise<MoreGame[]> => {
-    const { data } = await getSupabase()
+    const { data, error } = await getSupabase()
       .from("games")
       .select(MORE_COLUMNS)
       .eq("is_published", true)
       .order("play_count", { ascending: false })
       .limit(40);
+    if (error) throw error;
     return (data ?? []).map(toMore);
   },
-  ["popular-game-pool"],
-  { revalidate: 3600 },
+  3_600_000,
 );
 
 /** Similar games: same category first (mixed order), then popular games to fill */

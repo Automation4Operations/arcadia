@@ -1,8 +1,8 @@
-import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
+import { createTtlCache } from "./ttlCache";
 
-/** Exact number of published games (cached 24h). */
-export const getPublishedGameCount = unstable_cache(
+/** Exact number of published games (cached 24h in isolate memory). */
+export const getPublishedGameCount = createTtlCache(
   async (): Promise<number> => {
     try {
       const { count } = await getSupabase()
@@ -14,8 +14,8 @@ export const getPublishedGameCount = unstable_cache(
       return 0;
     }
   },
-  ["published-game-count"],
-  { revalidate: 86400 },
+  86_400_000,
+  { shouldCache: (count) => count > 0 },
 );
 
 /** Honest rounded label for Google text: 663 -> "650+". Returns "" if too small. */

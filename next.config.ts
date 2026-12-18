@@ -29,6 +29,15 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        source: "/game/:slug*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

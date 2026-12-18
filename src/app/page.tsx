@@ -14,7 +14,7 @@ import { getPublishedGameCount, roundedGameLabel } from "@/lib/stats";
 import { TRENDING_TAGS, TRENDING_QUOTES, RESTRUCTURED_CATEGORY_META } from "@/lib/seoData";
 import { GUIDES } from "@/lib/guidesData";
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 const SITE = "https://arcadiagames.app";
 

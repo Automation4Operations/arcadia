@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { HIDDEN_SLUGS } from "./src/lib/hidden";
 
 initOpenNextCloudflareForDev();
 
@@ -25,6 +26,18 @@ const movedGames: Record<string, string> = {
   "crush-yard-tycoon-86201": "/collection/tycoon",
   "mimi-fish-market-87250": "/category/simulation",
   "mini-tanks-io-673": "/category/io",
+};
+
+// Hidden games that Google has shown in search, sent to a similar game.
+// Temporary redirects, and only while the game is hidden.
+const hiddenGames: Record<string, string> = {
+  "3d-bus-parking-17233": "city-parking-master-3d-37692",
+  "basketball-strike-1741": "basketball-stars",
+  "city-runner-3d-io-21003": "stickman-crowd-runner-3d",
+  "do-not-fall-io-18759": "hexfall-io",
+  "evo-city-driving-10579": "city-car-driving-game-37620",
+  "shooter-zombie-survival-87536": "zombie-survival-last-stand-75910",
+  "stickman-climber-25189": "the-high-climb-86137",
 };
 
 const config: NextConfig = {
@@ -59,6 +72,13 @@ const config: NextConfig = {
         destination,
         permanent: true,
       })),
+      ...Object.entries(hiddenGames)
+        .filter(([slug]) => HIDDEN_SLUGS.includes(slug))
+        .map(([slug, target]) => ({
+          source: `/game/${slug}`,
+          destination: `/game/${target}`,
+          permanent: false,
+        })),
     ];
   },
   async headers() {

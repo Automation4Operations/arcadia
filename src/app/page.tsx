@@ -102,10 +102,10 @@ export default async function HomePage() {
       <header className="px-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="font-display text-xl font-black tracking-tight text-fg sm:text-2xl">
-            ArcadiaGames (Arcadia Games) — Play {roundedGameLabel(total) || "900+"} Free Online Games
+            ArcadiaGames (Arcadia Games) — Play {roundedGameLabel(total) || "800+"} Free Online Games
           </h1>
           <Link href="/games" className="text-xs font-bold text-arcade hover:underline">
-            Browse {roundedGameLabel(total) || "900+"} Games →
+            Browse {roundedGameLabel(total) || "800+"} Games →
           </Link>
         </div>
         <p className="mt-1 text-xs text-mute sm:text-sm">

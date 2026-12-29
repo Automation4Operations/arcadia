@@ -1,10 +1,10 @@
 # Arcadia Games (ArcadiaGames.app)
 
-> Instant browser-based HTML5 and 3D WebGL gaming portal featuring 900+ free online games playable directly in desktop, Chromebook, and mobile browsers with zero downloads, zero installations, and optional cross-device cloud save progress.
+> Instant browser-based HTML5 and 3D WebGL gaming portal featuring 800+ free online games playable directly in desktop, Chromebook, and mobile browsers with zero downloads, zero installations, and optional cross-device cloud save progress.
 
 ## Core Pages & Sitemaps
 - [Home](https://arcadiagames.app/): Featured spotlight, trending games, new releases, and category hubs.
-- [All Games Directory](https://arcadiagames.app/games): Full searchable directory of 900+ free browser games with genre and played filters.
+- [All Games Directory](https://arcadiagames.app/games): Full searchable directory of 800+ free browser games with genre and played filters.
 - [Gaming Guides](https://arcadiagames.app/guides): Tested editorial guides, top game picks, and tips across browser genres.
 - [Top Scores & Leaderboards](https://arcadiagames.app/scores): Most-played games ranked by real community play counts.
 - [Player Reviews](https://arcadiagames.app/reviews): Real player ratings and verified comments across games.

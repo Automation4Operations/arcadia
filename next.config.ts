@@ -12,7 +12,7 @@ const movedGames: Record<string, string> = {
   "shark-rampage-86842": "/game/shark-rampage",
   "snow-rush-3d-86037": "/game/snow-rush-3d",
   "vesper-survival-mod-86898": "/game/vesper-survival-mod",
-  "chess-master-3d-club": "/game/master-chess",
+  "chess-master-3d-club": "/game/master-chess-multiplayer-640",
   "highway-moto-traffic-rider-3d": "/game/highway-traffic-racer-3d-85804",
   "airport-clash-3d-515": "/category/shooting",
   "subway-clash-3d-98": "/category/shooting",

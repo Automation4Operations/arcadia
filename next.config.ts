@@ -31,9 +31,9 @@ const movedGames: Record<string, string> = {
 // Hidden games that Google has shown in search, sent to a similar game.
 // Temporary redirects, and only while the game is hidden.
 const hiddenGames: Record<string, string> = {
-  "3d-bus-parking-17233": "city-parking-master-3d-37692",
+  "3d-bus-parking-17233": "puzzle-parking-3d-21575",
   "basketball-strike-1741": "basketball-stars",
-  "city-runner-3d-io-21003": "stickman-crowd-runner-3d",
+  "city-runner-3d-io-21003": "backflip-master-parkour-stunts",
   "do-not-fall-io-18759": "hexfall-io",
   "evo-city-driving-10579": "city-car-driving-game-37620",
   "shooter-zombie-survival-87536": "zombie-survival-last-stand-75910",

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getSupabase } from "./supabase";
 import { createTtlCache } from "./ttlCache";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 export type MoreGame = {
   id: string;
@@ -56,7 +57,7 @@ const getCategoryPool = createTtlCache(
     const { data, error } = await getSupabase()
       .from("games")
       .select(MORE_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .eq("category_id", categoryId)
       .order("play_count", { ascending: false })
       .limit(41);
@@ -71,7 +72,7 @@ const getPopularPool = createTtlCache(
     const { data, error } = await getSupabase()
       .from("games")
       .select(MORE_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .order("play_count", { ascending: false })
       .limit(40);
     if (error) throw error;

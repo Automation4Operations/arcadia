@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { getSupabase } from "./supabase";
 import { createTtlCache } from "./ttlCache";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 export type GameCardData = {
   id: string;
@@ -79,7 +80,7 @@ export async function getNavCategories(): Promise<CategoryItem[]> {
 export async function getFeaturedHero() {
   const res = await getSupabase()
     .from("games").select("id,slug,title,description,thumbnail_url,iframe_url,play_count,rating_avg,category:categories(name,slug)").ilike("iframe_url", "%gamemonetize%")
-    .eq("is_published", true)
+    .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
     .order("is_featured", { ascending: false })
     .order("play_count", { ascending: false })
     .limit(1)
@@ -105,7 +106,7 @@ export async function getTrending(take = 15): Promise<GameCardData[]> {
   const rows = check(
     await getSupabase()
       .from("games").select(CARD_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .order("is_featured", { ascending: false })
       .order("play_count", { ascending: false })
       .order("title", { ascending: true })
@@ -118,7 +119,7 @@ export async function getNewReleases(take = 12): Promise<GameCardData[]> {
   const rows = check(
     await getSupabase()
       .from("games").select(CARD_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .order("is_featured", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(take),
@@ -134,7 +135,7 @@ export async function getCategorySections(categoryCount = 13, perCategory = 11) 
       const rows = check(
         await db
           .from("games").select(CARD_COLUMNS)
-          .eq("is_published", true)
+          .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
           .eq("category_id", category.id)
           .order("play_count", { ascending: false })
           .limit(perCategory),
@@ -148,7 +149,7 @@ export const getGameBySlug = cache(async (slug: string) => {
   const res = await getSupabase()
     .from("games").select("*, category:categories(id,slug,name), tags:game_tags(tag:tags(id,slug,name))")
     .eq("slug", slug)
-    .eq("is_published", true)
+    .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
     .maybeSingle();
   const r: any = check(res);
   if (!r) return null;
@@ -184,7 +185,7 @@ export async function getRecommended(
   const sameCategory = check(
     await db
       .from("games").select(CARD_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .eq("category_id", game.categoryId)
       .neq("id", game.id)
       .order("play_count", { ascending: false })
@@ -218,7 +219,7 @@ export async function searchGames({
     if (!allowedIds || allowedIds.length === 0) return [];
   }
 
-  let query = db.from("games").select(CARD_COLUMNS).eq("is_published", true);
+  let query = db.from("games").select(CARD_COLUMNS).eq("is_published", true).not("slug", "in", HIDDEN_FILTER);
 
   if (category) {
     const cat = check(await db.from("categories").select("id").eq("slug", category).maybeSingle()) as any;
@@ -244,7 +245,7 @@ export async function searchGames({
     const more = check(
       await db
         .from("games").select(CARD_COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .ilike("description", "%" + keyword + "%")
         .order("play_count", { ascending: false })
         .limit(take),
@@ -263,7 +264,7 @@ export async function getHeroSlides(take = 5): Promise<GameCardData[]> {
   const rows = check(
     await getSupabase()
       .from("games").select(CARD_COLUMNS)
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .order("is_featured", { ascending: false })
       .order("play_count", { ascending: false })
       .limit(take),

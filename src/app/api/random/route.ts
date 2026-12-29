@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function GET(req: Request) {
     categoryIds = (cats ?? []).map((c) => c.id as string);
   }
 
-  let query = db.from("games").select("slug").eq("is_published", true);
+  let query = db.from("games").select("slug").eq("is_published", true).not("slug", "in", HIDDEN_FILTER);
   if (categoryIds.length > 0) query = query.in("category_id", categoryIds);
 
   const { data, error } = await query

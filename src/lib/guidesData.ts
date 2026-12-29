@@ -31,7 +31,7 @@ export const GUIDES: GuideEntry[] = [
       "Our picks of the best free .io multiplayer browser games in 2026 — instant arenas, zero downloads, tested on PC and mobile.",
     h1: "Best .io Games to Play in Your Browser (2026)",
     quickSummary:
-      "The best free .io browser games on ArcadiaGames.app in 2026 are Slither Dragon.io, Murder.io, Holecraft.io, and Yolk Ops Egg Arena. All run instantly in HTML5/WebGL with zero downloads on PC, Chromebook, and mobile.",
+      "The best free .io browser games on ArcadiaGames.app in 2026 are Slither Dragon.io, Holecraft.io, and Yolk Ops Egg Arena. All run instantly in HTML5/WebGL with zero downloads on PC, Chromebook, and mobile.",
     intro:
       "Fast-paced .io arena games let you jump straight into live multiplayer battles in seconds with zero downloads. Below are our top tested .io games on Arcadia Games across battle royale, survival, and arcade arenas.",
     updatedAt: "2026-11-28",
@@ -44,13 +44,6 @@ export const GUIDES: GuideEntry[] = [
         category: "Battle .io",
         summary: "Grow your snake, merge for power and outmanoeuvre rivals in a shared arena.",
         bestFor: "Snake-arena fans",
-      },
-      {
-        title: "Murder.io",
-        slug: "murder-io-5267",
-        category: "Battle .io",
-        summary: "Stealthy multiplayer betrayal arena with quick rounds, sneaky eliminations, and detective chases.",
-        bestFor: "Quick stealth .io matches",
       },
       {
         title: "Holecraft.io",
@@ -210,7 +203,7 @@ export const GUIDES: GuideEntry[] = [
       "Free HTML5 browser games that run smoothly on Chromebook and low-end laptops — zero downloads, fast loading, keyboard and trackpad friendly.",
     h1: "Best Browser Games for Chromebook (No Download)",
     quickSummary:
-      "The best free HTML5 games that run smoothly on Chromebook with zero downloads are Dogs vs Aliens, Card Sort: Challenge, Prison Escape, and Stickman Bow Clash on ArcadiaGames.app. They require no Play Store apps and run cleanly on 4GB RAM laptops.",
+      "The best free HTML5 games that run smoothly on Chromebook with zero downloads are Dogs vs Aliens, Card Sort: Challenge, and Prison Escape on ArcadiaGames.app. They require no Play Store apps and run cleanly on 4GB RAM laptops.",
     intro:
       "Chromebooks are built for the web, so lightweight HTML5 games are the best way to play without filling up storage or installing Android APKs. These picks load quickly on school or home Chromebooks.",
     updatedAt: "2026-12-09",
@@ -237,13 +230,6 @@ export const GUIDES: GuideEntry[] = [
         category: "Adventure",
         summary: "Night-time rooftop stealth and action that runs in the browser.",
         bestFor: "Quick 5-minute breaks",
-      },
-      {
-        title: "Stickman Bow Clash",
-        slug: "stickman-bow-clash",
-        category: "Stickman / Action",
-        summary: "Crisp stickman archery duels that run cleanly without a dedicated GPU.",
-        bestFor: "Keyboard & mouse action",
       },
     ],
     tips: [
@@ -385,10 +371,10 @@ export const GUIDES: GuideEntry[] = [
     title: "Best 2 Player Browser Games on One Keyboard (2026)",
     seoTitle: "Best 2 Player Browser Games on One Keyboard (2026) | Arcadia Games",
     metaDescription:
-      "Play free 2 player browser games with a friend on one keyboard or online — Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Drifting Car Master.",
+      "Play free 2 player browser games with a friend on one keyboard or online — Rooftop Shooters, Tennis Master, and Master Chess Multiplayer.",
     h1: "Best 2 Player Browser Games to Play With a Friend",
     quickSummary:
-      "The best free 2 player browser games on ArcadiaGames.app are Rooftop Shooters, Tennis Master, Master Chess Multiplayer, and Drifting Car Master. Share one keyboard on a laptop or challenge opponents online with zero downloads.",
+      "The best free 2 player browser games on ArcadiaGames.app are Rooftop Shooters, Tennis Master, and Master Chess Multiplayer. Share one keyboard on a laptop or challenge opponents online with zero downloads.",
     intro:
       "Sharing one keyboard or facing off in a quick 1v1 match is one of the fastest ways to have fun with a friend in Chrome. These 2-player and competitive games run smoothly on laptops, desktops, and Chromebooks with zero setup.",
     updatedAt: "2026-12-09",
@@ -415,13 +401,6 @@ export const GUIDES: GuideEntry[] = [
         category: "Board & Strategy",
         summary: "Play pass-and-play local chess or challenge online opponents.",
         bestFor: "Classic 2-player strategy",
-      },
-      {
-        title: "Drifting Car Master",
-        slug: "drifting-car-master",
-        category: "Competitive Driving",
-        summary: "High-speed drift challenges to beat your friend's lap records turn by turn.",
-        bestFor: "Competitive driving runs",
       },
     ],
     tips: [
@@ -562,10 +541,10 @@ export const GUIDES: GuideEntry[] = [
     title: "Best Free Sniper Games to Play Online (2026)",
     seoTitle: "Best Free Sniper Games to Play Online (2026) | Arcadia Games",
     metaDescription:
-      "Play free sniper games online with no download — Stickman Sniper Tap to Kill, Hidden Sniper: Camo Hunter 3D, Sniper: Silent Ridge, and RIVALS FPS on Arcadia Games.",
+      "Play free sniper games online with no download — Stickman Sniper Tap to Kill, Hidden Sniper: Camo Hunter 3D, and RIVALS FPS on Arcadia Games.",
     h1: "Best Free Sniper Games to Play Online",
     quickSummary:
-      "The best free sniper games you can play online with no download on ArcadiaGames.app are Stickman Sniper: Tap to Kill, Hidden Sniper: Camo Hunter 3D, Sniper: Silent Ridge, and RIVALS FPS: Online Shooter. Aim with your mouse or touchscreen directly in the browser.",
+      "The best free sniper games you can play online with no download on ArcadiaGames.app are Stickman Sniper: Tap to Kill, Hidden Sniper: Camo Hunter 3D, and RIVALS FPS: Online Shooter. Aim with your mouse or touchscreen directly in the browser.",
     intro:
       "Precision sniper browser games reward patience, steady aim, and smart target priority. From classic stickman sniper missions to 3D long-range tactical scopes, these picks launch in seconds with zero installation.",
     updatedAt: "2026-12-09",
@@ -585,13 +564,6 @@ export const GUIDES: GuideEntry[] = [
         category: "3D Sniper",
         summary: "Spot camouflaged targets with your scope and make clean long-distance shots.",
         bestFor: "3D scope precision",
-      },
-      {
-        title: "Sniper: Silent Ridge",
-        slug: "sniper-silent-ridge-87138",
-        category: "Tactical Sniper",
-        summary: "Long-range stealth missions with wind, distance, and quiet takedowns.",
-        bestFor: "Tactical stealth missions",
       },
       {
         title: "RIVALS FPS: Online Shooter",

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getSupabase } from "./supabase";
 import type { GameCardData } from "./queries";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 export type Collection = {
   slug: string;
@@ -265,7 +266,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
         const { data: rows } = await db
           .from("games")
           .select(COLUMNS)
-          .eq("is_published", true)
+          .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
           .in("id", ids)
           .order("play_count", { ascending: false })
           .limit(200);
@@ -278,7 +279,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .eq("is_featured", true)
         .order("play_count", { ascending: false })
         .limit(100);
@@ -289,7 +290,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .order("created_at", { ascending: false })
         .limit(100);
       return (rows ?? []).map(toCard);
@@ -301,7 +302,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .or(
           catIds.length > 0
             ? `category_id.in.(${catIds.join(",")}),title.ilike.%multiplayer%,title.ilike.%.io%`
@@ -316,7 +317,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .or("title.ilike.%obby%,title.ilike.%parkour%,title.ilike.%climb%,description.ilike.%obby%,description.ilike.%parkour%")
         .order("play_count", { ascending: false })
         .limit(100);
@@ -327,7 +328,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .or("title.ilike.%drift%,title.ilike.%stunt%,title.ilike.%ramp%,title.ilike.%rally%,description.ilike.%drift%")
         .order("play_count", { ascending: false })
         .limit(100);
@@ -338,7 +339,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .or("title.ilike.%horror%,title.ilike.%escape%,title.ilike.%icescream%,description.ilike.%horror%,description.ilike.%escape%")
         .order("play_count", { ascending: false })
         .limit(100);
@@ -349,7 +350,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .or("title.ilike.%2 player%,title.ilike.%duel%,title.ilike.%chess%,description.ilike.%2 player%,description.ilike.%two player%")
         .order("play_count", { ascending: false })
         .limit(100);
@@ -360,7 +361,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .order("play_count", { ascending: false })
         .limit(100);
       return (rows ?? []).map(toCard);
@@ -372,7 +373,7 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
       const { data: rows } = await db
         .from("games")
         .select(COLUMNS)
-        .eq("is_published", true)
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
         .filter("title", "imatch", match)
         .order("is_featured", { ascending: false })
         .order("play_count", { ascending: false })

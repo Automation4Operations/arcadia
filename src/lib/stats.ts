@@ -1,5 +1,6 @@
 import { getSupabase } from "./supabase";
 import { createTtlCache } from "./ttlCache";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 /** Exact number of published games (cached 24h in isolate memory). */
 export const getPublishedGameCount = createTtlCache(
@@ -8,7 +9,7 @@ export const getPublishedGameCount = createTtlCache(
       const { count } = await getSupabase()
         .from("games")
         .select("id", { count: "exact", head: true })
-        .eq("is_published", true);
+        .eq("is_published", true).not("slug", "in", HIDDEN_FILTER);
       return count ?? 0;
     } catch {
       return 0;

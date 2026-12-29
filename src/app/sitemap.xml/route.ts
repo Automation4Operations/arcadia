@@ -2,6 +2,7 @@ import { getSupabase } from "@/lib/supabase";
 import { COLLECTIONS } from "@/lib/collections";
 import { GUIDES } from "@/lib/guidesData";
 import { CATEGORY_PAGE_SIZE } from "@/components/CategoryView";
+import { HIDDEN_FILTER } from "@/lib/hidden";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export async function GET() {
     const query = db
       .from("games")
       .select("slug, updated_at, category:categories(slug)")
-      .eq("is_published", true)
+      .eq("is_published", true).not("slug", "in", HIDDEN_FILTER)
       .order("play_count", { ascending: false })
       .order("slug");
     let { data } = await query.range(0, 999);

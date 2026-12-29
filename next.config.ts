@@ -3,6 +3,30 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 initOpenNextCloudflareForDev();
 
+// Old game pages that Google still lists, sent to the same or closest live page.
+const movedGames: Record<string, string> = {
+  "chips-bakery-simulator-86569": "/game/chips-bakery-simulator",
+  "escape-the-giant-school-3d-86273": "/game/escape-the-giant-school-3d",
+  "police-car-stunt-challenge-85566": "/game/police-car-stunt-challenge",
+  "ragdoll-rush-3d-sky-race-86078": "/game/ragdoll-rush-3d-sky-race",
+  "shark-rampage-86842": "/game/shark-rampage",
+  "snow-rush-3d-86037": "/game/snow-rush-3d",
+  "vesper-survival-mod-86898": "/game/vesper-survival-mod",
+  "chess-master-3d-club": "/game/master-chess",
+  "highway-moto-traffic-rider-3d": "/game/highway-traffic-racer-3d-85804",
+  "airport-clash-3d-515": "/category/shooting",
+  "subway-clash-3d-98": "/category/shooting",
+  "fps-strike-multiplayer-3d": "/category/shooting",
+  "fps-strike-og3d": "/category/shooting",
+  "warstrike-og3d": "/category/shooting",
+  "resident-evil-4-2-5d-fps-86751": "/category/shooting",
+  "doom-eternal-platformer-86610": "/category/shooting",
+  "box-press-puzzle-86515": "/category/puzzle",
+  "crush-yard-tycoon-86201": "/collection/tycoon",
+  "mimi-fish-market-87250": "/category/simulation",
+  "mini-tanks-io-673": "/category/io",
+};
+
 const config: NextConfig = {
   // Thumbnails are pre-sized WebP files served from Cloudflare R2's CDN, so no image optimizer is needed.
   images: { unoptimized: true },
@@ -30,6 +54,11 @@ const config: NextConfig = {
         destination: "/collection/multiplayer",
         permanent: true,
       },
+      ...Object.entries(movedGames).map(([slug, destination]) => ({
+        source: `/game/${slug}`,
+        destination,
+        permanent: true,
+      })),
     ];
   },
   async headers() {

@@ -43,9 +43,7 @@ function toCard(r: any): GameCardData {
     isFeatured: Boolean(r.is_featured),
     category: { name: cat?.name ?? "", slug: cat?.slug ?? "" },
     // Badges from real data only
-    badge: r.is_featured
-      ? "top"
-      : r.created_at && Date.now() - new Date(r.created_at).getTime() < 14 * 24 * 60 * 60 * 1000
+    badge: r.created_at && Date.now() - new Date(r.created_at).getTime() < 14 * 24 * 60 * 60 * 1000
       ? "new"
       : undefined,
     is3d: (r.tags ?? []).some((t: any) => (Array.isArray(t.tag) ? t.tag[0]?.slug : t.tag?.slug) === "3d"),
@@ -232,7 +230,21 @@ export async function searchGames({
   const keyword = q?.trim().replace(/[%_,()\\]/g, " ");
   if (keyword) query = query.ilike("title", "%" + keyword + "%");
 
-  const rows = check(await query.order("play_count", { ascending: false }).limit(take));
+  const rows = check(await query.order("play_count", { ascending: false }).limit(take)) as any[];
+
+  // Few title matches? Add games whose description mentions the words.
+  if (keyword && rows.length < Math.min(take, 12) && !category && !allowedIds) {
+    const more = check(
+      await db
+        .from("games").select(CARD_COLUMNS)
+        .eq("is_published", true)
+        .ilike("description", "%" + keyword + "%")
+        .order("play_count", { ascending: false })
+        .limit(take),
+    ) as any[];
+    const seen = new Set(rows.map((r) => r.id));
+    rows.push(...more.filter((r) => !seen.has(r.id)).slice(0, take - rows.length));
+  }
   return rows.map(toCard);
 }
 

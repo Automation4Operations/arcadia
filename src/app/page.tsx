@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContinuePlaying from "@/components/ContinuePlaying";
+import FavoriteGames from "@/components/FavoriteGames";
+import PopularSearches from "@/components/PopularSearches";
 import GameGrid from "@/components/GameGrid";
 import HeroSpotlight from "@/components/HeroSpotlight";
 import AdBanner from "@/components/AdBanner";
 import {
   getCategorySections,
-  getHeroSlides,
   getNewReleases,
   getTrending,
 } from "@/lib/queries";
 import { getPublishedGameCount, roundedGameLabel } from "@/lib/stats";
-import { TRENDING_TAGS, TRENDING_QUOTES, RESTRUCTURED_CATEGORY_META } from "@/lib/seoData";
+import { TRENDING_TAGS, RESTRUCTURED_CATEGORY_META } from "@/lib/seoData";
 import { GUIDES } from "@/lib/guidesData";
 
-export const revalidate = false;
+export const revalidate = 21600;
 
 const SITE = "https://arcadiagames.app";
 
@@ -51,15 +52,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [slides, trending, fresh, sections, total] = await Promise.all([
-    getHeroSlides(),
-    getTrending(13),
+  const [picks, fresh, sections, total] = await Promise.all([
+    getTrending(12),
     getNewReleases(12),
     getCategorySections(13, 9),
     getPublishedGameCount(),
   ]);
 
-  const seenSlugs = new Set([...slides.map((g) => g.slug), ...trending.map((g) => g.slug)]);
+  const trending = picks.slice(0, 7);
+  const slides = picks.slice(7);
+  const seenSlugs = new Set(picks.map((g) => g.slug));
   const uniqueFresh = fresh.filter((g) => !seenSlugs.has(g.slug));
   const shownFresh = uniqueFresh.length >= 7 ? uniqueFresh : fresh;
 
@@ -83,11 +85,6 @@ export default async function HomePage() {
         name: "Arcadia Games",
         alternateName: ["ArcadiaGames.app", "ArcadiaGames", "Arcadia Games Online"],
         url: SITE,
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${SITE}/search?q={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };
@@ -121,31 +118,22 @@ export default async function HomePage() {
         </p>
       </header>
 
-      {slides.length > 0 && <HeroSpotlight games={slides} />}
+      <PopularSearches />
 
       <ContinuePlaying />
+      <FavoriteGames />
 
-      {/* Trending Quotes Strip */}
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-arcade/10 via-panel/80 to-sun/10 p-4 ring-1 ring-edge">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-arcade/20 text-xs text-arcade">
-              💡
-            </span>
-            <span className="font-medium text-fg/90 italic">
-              &quot;{TRENDING_QUOTES[0].quote}&quot;
-            </span>
-          </div>
-          <Link
-            href={TRENDING_QUOTES[0].href}
-            className="font-bold text-arcade hover:underline"
-          >
-            {TRENDING_QUOTES[0].tag} →
-          </Link>
-        </div>
-      </section>
+      {trending.length > 0 && (
+        <GameGrid
+          title="Top Picks"
+          subtitle="Modern games, checked and ready to play"
+          icon="⭐"
+          games={trending}
+          bento
+        />
+      )}
 
-      <hr className="section-divider" />
+      {slides.length > 0 && <HeroSpotlight games={slides} />}
 
       {/* "Not sure what to play?" banner */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-arcade/25 via-panel to-sun/20 p-6 ring-1 ring-edge sm:p-8">
@@ -176,16 +164,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {trending.length > 0 && (
-        <GameGrid
-          title="Top Picks"
-          subtitle="The most played and top rated titles right now"
-          icon="⭐"
-          games={trending}
-          bento
-        />
-      )}
 
       {/* Google AdSense In-Feed Slot */}
       <AdBanner format="auto" className="my-8" />

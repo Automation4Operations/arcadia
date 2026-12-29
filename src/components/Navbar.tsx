@@ -34,6 +34,18 @@ const COLLECTIONS = [
   { slug: "2-player", name: "2 Player", icon: "👥" },
   { slug: "multiplayer", name: "Multiplayer", icon: "🌍" },
   { slug: "zombie", name: "Zombie", icon: "🧟" },
+  { slug: "car", name: "Car Games", icon: "🚗" },
+  { slug: "parking", name: "Parking Games", icon: "🅿️" },
+  { slug: "bike", name: "Bike & Moto Games", icon: "🏍️" },
+  { slug: "sniper", name: "Sniper Games", icon: "🎯" },
+  { slug: "merge", name: "Merge Games", icon: "🧩" },
+  { slug: "simulator", name: "Simulator Games", icon: "🛠️" },
+  { slug: "tycoon", name: "Tycoon & Idle Games", icon: "🏭" },
+  { slug: "football", name: "Football Games", icon: "⚽" },
+  { slug: "basketball", name: "Basketball Games", icon: "🏀" },
+  { slug: "chess", name: "Chess Games", icon: "♟️" },
+  { slug: "runner", name: "Running Games", icon: "🏃" },
+  { slug: "craft", name: "Craft & Block Games", icon: "⛏️" },
 ];
 
 function NavbarInner({ categories = [] }: NavbarProps) {
@@ -271,7 +283,7 @@ function NavbarInner({ categories = [] }: NavbarProps) {
           </div>
 
           {/* Center: search bar with suggestions (computers and tablets) */}
-          <form onSubmit={onSearch} className="hidden md:flex flex-1 min-w-[200px] lg:min-w-[300px] max-w-xl mx-4" role="search">
+          <form onSubmit={onSearch} className="hidden md:flex flex-1 min-w-[200px] max-w-xl mx-2 xl:mx-4" role="search">
             <div className="relative flex w-full items-center">
               <input
                 type="search"
@@ -377,7 +389,7 @@ function NavbarInner({ categories = [] }: NavbarProps) {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="hidden xl:inline-flex items-center gap-1 rounded-xl bg-ink px-2.5 py-2 text-xs font-extrabold text-arcade ring-1 ring-edge hover:ring-arcade transition cursor-pointer whitespace-nowrap"
+                className="hidden 2xl:inline-flex items-center gap-1 rounded-xl bg-ink px-2.5 py-2 text-xs font-extrabold text-arcade ring-1 ring-edge hover:ring-arcade transition cursor-pointer whitespace-nowrap"
               >
                 <span>☁️</span>
                 <span>Sync</span>

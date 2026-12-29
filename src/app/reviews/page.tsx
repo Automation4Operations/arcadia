@@ -3,7 +3,7 @@ import { getTrending } from "@/lib/queries";
 import ReviewsClient from "./ReviewsClient";
 import AdBanner from "@/components/AdBanner";
 
-export const revalidate = false;
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Player Reviews & Ratings",

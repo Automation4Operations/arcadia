@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { loadProgress, levelInfo, titleFor } from "@/lib/progress";
 import { useAuth } from "@/context/AuthContext";
-import { getSeededGameStats } from "@/lib/seedStats";
 import type { GameCardData } from "@/lib/queries";
 
 type Props = {
@@ -88,13 +87,12 @@ export default function ScoresClient({ trendingGames }: Props) {
           <div className="grid grid-cols-[50px_1fr_90px_90px] border-b border-edge/60 bg-ink/50 px-4 py-3 text-[11px] font-extrabold uppercase text-mute">
             <span>Rank</span>
             <span>Game Title</span>
-            <span className="text-right">Rating</span>
+            <span className="text-right">Genre</span>
             <span className="text-right">Plays</span>
           </div>
 
           <div className="divide-y divide-edge/40">
             {trendingGames.map((game, idx) => {
-              const seed = getSeededGameStats(game.slug, game.playCount, game.ratingAvg);
               const rank = idx + 1;
               const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : null;
 
@@ -119,11 +117,11 @@ export default function ScoresClient({ trendingGames }: Props) {
                       <p className="text-[10px] text-mute truncate">{game.category.name}</p>
                     </div>
                   </div>
-                  <span className="text-right font-bold text-sun">
-                    ★ {seed.ratingAvg}
+                  <span className="truncate text-right font-bold text-sun">
+                    {game.category.name}
                   </span>
                   <span className="text-right font-semibold text-fg/80">
-                    {seed.plays.toLocaleString()}
+                    {game.playCount.toLocaleString()}
                   </span>
                 </Link>
               );

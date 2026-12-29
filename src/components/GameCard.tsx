@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatCount, cleanCardExcerpt, optimizeThumbUrl } from "@/lib/format";
 import { readRecent } from "@/lib/recent";
-import { getSeededGameStats } from "@/lib/seedStats";
 
 type BadgeType = "hot" | "new" | "top";
 
@@ -45,7 +44,6 @@ export default function GameCard({ game, featured = false, priority = false, her
   const optimizedSrc = optimizeThumbUrl(game.thumbnailUrl, hero ? 640 : featured ? 480 : 400);
   const [imgSrc, setImgSrc] = useState(optimizedSrc);
   const shownBadge = game.badge ?? badge;
-  const stats = getSeededGameStats(game.slug, game.playCount, game.ratingAvg);
 
   useEffect(() => {
     setImgSrc(optimizeThumbUrl(game.thumbnailUrl, hero ? 640 : featured ? 480 : 400));
@@ -144,13 +142,9 @@ export default function GameCard({ game, featured = false, priority = false, her
               {game.category.name}
             </span>
           )}
-          {game.playCount !== undefined && stats.plays >= 100 && (
-            <>
-              <span>▶ {formatCount(stats.plays)}</span>
-              <span>👍 {formatCount(stats.likes)}</span>
-            </>
+          {(game.playCount ?? 0) >= 100 && (
+            <span className="ml-auto">▶ {formatCount(game.playCount ?? 0)}</span>
           )}
-          <span className="ml-auto text-sun font-bold">★ {stats.ratingAvg}</span>
         </div>
       </div>
     </Link>

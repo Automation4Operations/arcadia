@@ -8,6 +8,7 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "arcadia" }],
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",

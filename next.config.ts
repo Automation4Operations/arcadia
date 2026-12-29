@@ -10,6 +10,12 @@ const config: NextConfig = {
     return [
       {
         source: "/:path*",
+        has: [{ type: "header", key: "x-forwarded-proto", value: "http" }],
+        destination: "https://arcadiagames.app/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
         has: [{ type: "host", value: "www.arcadiagames.app" }],
         destination: "https://arcadiagames.app/:path*",
         permanent: true,
@@ -41,6 +47,7 @@ const config: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // After you set up your games domain, add this (replace the domain):
           // { key: "Content-Security-Policy", value: "frame-src https://games.yourdomain.com;" },

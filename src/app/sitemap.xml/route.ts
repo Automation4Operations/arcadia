@@ -1,6 +1,7 @@
 import { getSupabase } from "@/lib/supabase";
 import { COLLECTIONS } from "@/lib/collections";
 import { GUIDES } from "@/lib/guidesData";
+import { CATEGORY_PAGE_SIZE } from "@/components/CategoryView";
 
 export const dynamic = "force-dynamic";
 
@@ -11,12 +12,23 @@ export async function GET() {
   const [{ data: games }, { data: cats }] = await Promise.all([
     db
       .from("games")
-      .select("slug, updated_at")
+      .select("slug, updated_at, category:categories(slug)")
       .eq("is_published", true)
       .order("play_count", { ascending: false })
       .range(0, 9999),
     db.from("categories").select("slug"),
   ]);
+
+  const perCategory: Record<string, number> = {};
+  for (const g of games ?? []) {
+    const c = Array.isArray(g.category) ? g.category[0] : g.category;
+    if (c) perCategory[c.slug] = (perCategory[c.slug] ?? 0) + 1;
+  }
+  const numbered = Object.entries(perCategory).flatMap(([slug, n]) =>
+    Array.from({ length: Math.ceil(n / CATEGORY_PAGE_SIZE) - 1 }, (_, i) =>
+      `<url><loc>${BASE}/category/${slug}/page/${i + 2}</loc></url>`,
+    ),
+  );
 
   const urls = [
     `<url><loc>${BASE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
@@ -25,7 +37,6 @@ export async function GET() {
     `<url><loc>${BASE}/scores</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${BASE}/reviews</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${BASE}/help</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
-    `<url><loc>${BASE}/signup</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
     `<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>`,
     `<url><loc>${BASE}/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
     `<url><loc>${BASE}/terms</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
@@ -33,6 +44,7 @@ export async function GET() {
       (c) =>
         `<url><loc>${BASE}/category/${c.slug}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     ),
+    ...numbered,
     ...COLLECTIONS.map(
       (c) =>
         `<url><loc>${BASE}/collection/${c.slug}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,

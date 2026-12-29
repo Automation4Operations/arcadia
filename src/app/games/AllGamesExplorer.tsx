@@ -12,7 +12,7 @@ type Props = {
 
 type FilterTab = "all" | "played" | "unplayed";
 type ModeFilter = "all" | "mobile" | "pc" | "2player" | "multiplayer";
-type SortOption = "popular" | "rating" | "title" | "newest";
+type SortOption = "popular" | "title";
 
 export default function AllGamesExplorer({ initialGames, categories }: Props) {
   const PAGE_SIZE = 40;
@@ -72,7 +72,6 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
       return true;
     }).sort((a, b) => {
       if (sortBy === "popular") return b.playCount - a.playCount;
-      if (sortBy === "rating") return b.ratingAvg - a.ratingAvg;
       if (sortBy === "title") return a.title.localeCompare(b.title);
       return 0;
     });
@@ -135,7 +134,6 @@ export default function AllGamesExplorer({ initialGames, categories }: Props) {
             className="rounded-xl bg-ink px-3 py-1.5 text-xs font-bold text-fg ring-1 ring-edge focus:outline-none focus:ring-1 focus:ring-arcade"
           >
             <option value="popular">🔥 Most Played</option>
-            <option value="rating">★ Highest Rated</option>
             <option value="title">🔤 Alphabetical (A-Z)</option>
           </select>
         </div>

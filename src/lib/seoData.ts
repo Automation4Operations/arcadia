@@ -37,7 +37,7 @@ export const TRENDING_TAGS: { label: string; href: string; badge?: string }[] = 
   { label: "⚔️ Action Games", href: "/category/action" },
   { label: "🧩 Puzzle Zone", href: "/category/puzzle" },
   { label: "🎯 .io Battles", href: "/category/io" },
-  { label: "🏆 Top Picks", href: "/search?sort=top" },
+  { label: "🏆 Top Picks", href: "/collection/trending-now" },
 ];
 
 export const TRENDING_QUOTES: { quote: string; tag: string; href: string }[] = [

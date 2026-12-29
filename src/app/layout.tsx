@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Arcadia Games — Play Free Online Browser Games",
-    description: "Instant browser gaming portal with 1,500+ HTML5 and 3D WebGL games. No downloads required.",
+    description: "Instant browser gaming portal with hundreds of HTML5 and 3D WebGL games. No downloads required.",
     url: "https://arcadiagames.app",
     siteName: "Arcadia Games",
     type: "website",

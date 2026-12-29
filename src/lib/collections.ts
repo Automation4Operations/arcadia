@@ -7,6 +7,7 @@ export type Collection = {
   name: string;
   icon: string;
   seoName: string;
+  match?: string;
   intro: string;
 };
 
@@ -98,6 +99,114 @@ export const COLLECTIONS: Collection[] = [
     seoName: "Zombie Games",
     intro:
       "Survive the undead! Shoot, build defenses and escape endless hordes in this zombie collection, from fast arcade shooters and tower defense to tense 3D survival games.",
+  },
+  {
+    slug: "car",
+    name: "Car Games",
+    icon: "🚗",
+    seoName: "Car Games",
+    match: "\\m(car|cars|taxi|truck|bus)\\M",
+    intro:
+      "Drive cars, trucks, buses and taxis through city streets, race tracks and stunt ramps. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "parking",
+    name: "Parking Games",
+    icon: "🅿️",
+    seoName: "Parking Games",
+    match: "park(ing)?\\M",
+    intro:
+      "Steer carefully into tight spaces. Parking games reward slow, precise control. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "bike",
+    name: "Bike & Moto Games",
+    icon: "🏍️",
+    seoName: "Bike & Moto Games",
+    match: "\\m(bike|bikes|moto|motorcycle|bmx)",
+    intro:
+      "Balance, jump and race on motorbikes and bicycles. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "sniper",
+    name: "Sniper Games",
+    icon: "🎯",
+    seoName: "Sniper Games",
+    match: "sniper",
+    intro:
+      "Line up one careful shot. Sniper games test patience and aim. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "merge",
+    name: "Merge Games",
+    icon: "🧩",
+    seoName: "Merge Games",
+    match: "\\mmerge",
+    intro:
+      "Join two matching items to make a better one, then keep building. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "simulator",
+    name: "Simulator Games",
+    icon: "🛠️",
+    seoName: "Simulator Games",
+    match: "simulator",
+    intro:
+      "Run a shop, drive a vehicle or try a job in these browser simulators. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "tycoon",
+    name: "Tycoon & Idle Games",
+    icon: "🏭",
+    seoName: "Tycoon & Idle Games",
+    match: "\\m(tycoon|idle|empire)\\M",
+    intro:
+      "Earn, upgrade and grow your own business one step at a time. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "football",
+    name: "Football Games",
+    icon: "⚽",
+    seoName: "Football Games",
+    match: "\\m(football|soccer|penalty)\\M",
+    intro:
+      "Score goals, take penalties and play quick matches. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "basketball",
+    name: "Basketball Games",
+    icon: "🏀",
+    seoName: "Basketball Games",
+    match: "basket",
+    intro:
+      "Shoot hoops and play fast basketball duels. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "chess",
+    name: "Chess Games",
+    icon: "♟️",
+    seoName: "Chess Games",
+    match: "chess",
+    intro:
+      "Play chess and chess puzzles in your browser. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "runner",
+    name: "Running Games",
+    icon: "🏃",
+    seoName: "Running Games",
+    match: "\\m(run|runner|running|dash)\\M",
+    intro:
+      "Run, jump and dodge as far as you can. Every game here is free and runs in your browser on phone or PC, with no download.",
+  },
+  {
+    slug: "craft",
+    name: "Craft & Block Games",
+    icon: "⛏️",
+    seoName: "Craft & Block Games",
+    match: "craft|\\mblock",
+    intro:
+      "Mine, build and explore blocky worlds. Every game here is free and runs in your browser on phone or PC, with no download.",
   },
 ];
 
@@ -236,6 +345,20 @@ export async function getCollectionGames(tagSlug: string): Promise<GameCardData[
         .eq("is_published", true)
         .order("play_count", { ascending: false })
         .limit(100);
+      return (rows ?? []).map(toCard);
+    }
+
+    // Keyword collections: match whole words in the title
+    const match = getCollection(tagSlug)?.match;
+    if (match) {
+      const { data: rows } = await db
+        .from("games")
+        .select(COLUMNS)
+        .eq("is_published", true)
+        .filter("title", "imatch", match)
+        .order("is_featured", { ascending: false })
+        .order("play_count", { ascending: false })
+        .limit(200);
       return (rows ?? []).map(toCard);
     }
 

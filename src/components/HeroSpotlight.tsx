@@ -55,7 +55,7 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Featured games"
-      className="fade-up relative mt-6 overflow-hidden rounded-3xl border border-edge bg-panel"
+      className="hero-dark fade-up relative mt-6 overflow-hidden rounded-3xl border border-edge bg-panel"
     >
       {/* Blurred, glowing backdrop that cross-fades between games */}
       {games.map((g, i) => (
@@ -109,7 +109,7 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             </Link>
             {game.category.slug ? (
               <Link
-                href={`/search?category=${game.category.slug}`}
+                href={`/category/${game.category.slug}`}
                 className="rounded-2xl bg-white/10 px-5 py-3.5 text-sm font-bold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/20"
               >
                 More {game.category.name}
@@ -118,7 +118,7 @@ export default function HeroSpotlight({ games }: { games: GameCardData[] }) {
             {game.playCount >= 100 ? (
               <span className="text-xs font-semibold text-fg/70">
                 <span className="font-bold text-white">{formatCount(game.playCount)}</span> plays
-                {game.ratingAvg ? ` · ★ ${game.ratingAvg.toFixed(1)}` : ""}
+                
               </span>
             ) : null}
           </div>

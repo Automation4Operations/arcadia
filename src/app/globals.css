@@ -16,7 +16,8 @@
     --color-sun: 245 158 11;        /* #f59e0b Energetic arcade amber */
   }
 
-  html[data-theme="dark"] {
+  html[data-theme="dark"],
+  .hero-dark {
     color-scheme: dark;
     --color-ink: 10 13 22;          /* #0a0d16 Deep tactical gaming obsidian */
     --color-panel: 18 23 36;        /* #121724 Elevated slate surface */

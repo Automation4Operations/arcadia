@@ -6,8 +6,8 @@ import MoreLikeThis from "@/components/MoreLikeThis";
 import GameComments from "@/components/GameComments";
 import AdBanner from "@/components/AdBanner";
 import { getGameBySlug } from "@/lib/queries";
+import { getCollection } from "@/lib/collections";
 import { getMoreLikeThis } from "@/lib/gamePage";
-import { getSeededGameStats } from "@/lib/seedStats";
 import { formatCount, cleanCardExcerpt } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +72,6 @@ export default async function GamePage({ params }: Params) {
 
   const more = await getMoreLikeThis({ id: game.id, categoryId: game.categoryId }, 16);
 
-  const seeded = getSeededGameStats(game.slug, game.playCount, game.ratingAvg);
   const url = `${SITE}/game/${game.slug}`;
   const categoryUrl = `/category/${game.category.slug}`;
 
@@ -156,8 +155,8 @@ export default async function GamePage({ params }: Params) {
             iframeUrl: game.iframeUrl,
             width: game.width,
             height: game.height,
-            likeCount: Math.max(game.likeCount, seeded.likes),
-            dislikeCount: Math.max(game.dislikeCount, seeded.dislikes),
+            likeCount: game.likeCount,
+            dislikeCount: game.dislikeCount,
           }}
         />
 
@@ -179,9 +178,9 @@ export default async function GamePage({ params }: Params) {
             <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
               Browser — HTML5 / WebGL
             </span>
-            {seeded.plays >= 100 && (
+            {game.playCount >= 100 && (
               <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">
-                ▶ {seeded.plays.toLocaleString()} plays
+                ▶ {game.playCount.toLocaleString()} plays
               </span>
             )}
             {(game.likeCount + game.dislikeCount) >= 5 && (
@@ -191,6 +190,22 @@ export default async function GamePage({ params }: Params) {
             )}
           </div>
         </header>
+
+        {game.tags.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-2 text-xs" aria-label="Tags">
+            {game.tags.map((t) => (
+              <li key={t.id}>
+                {getCollection(t.slug) ? (
+                  <Link href={`/collection/${t.slug}`} className="rounded-full bg-panel px-3 py-1 font-bold text-arcade ring-1 ring-edge hover:ring-arcade">
+                    #{t.name}
+                  </Link>
+                ) : (
+                  <span className="rounded-full bg-panel px-3 py-1 text-mute ring-1 ring-edge">#{t.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* About + How to play */}
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -234,7 +249,7 @@ export default async function GamePage({ params }: Params) {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wider text-mute">Plays</dt>
-              <dd className="font-semibold text-fg">{seeded.plays >= 100 ? formatCount(seeded.plays) : "New"}</dd>
+              <dd className="font-semibold text-fg">{game.playCount >= 100 ? formatCount(game.playCount) : "New"}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wider text-mute">Rating</dt>

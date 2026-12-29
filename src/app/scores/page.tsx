@@ -3,7 +3,7 @@ import { getTrending } from "@/lib/queries";
 import ScoresClient from "./ScoresClient";
 import AdBanner from "@/components/AdBanner";
 
-export const revalidate = false;
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Arcade Scores & Leaderboard",

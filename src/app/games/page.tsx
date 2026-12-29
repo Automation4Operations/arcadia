@@ -3,12 +3,12 @@ import { searchGames, getAllCategories } from "@/lib/queries";
 import AllGamesExplorer from "./AllGamesExplorer";
 import AdBanner from "@/components/AdBanner";
 
-export const revalidate = false;
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
-  title: "All Games Directory — Play 900+ Free Browser Games",
+  title: "All Games Directory — Play Free Browser Games",
   description:
-    "Browse our full library of 900+ free online games on ArcadiaGames (Arcadia Games). Filter by genre, played status, or sort by rating. Zero downloads, instant play.",
+    "Browse our full library of free online games on ArcadiaGames (Arcadia Games). Filter by genre, played status, or sort by rating. Zero downloads, instant play.",
   alternates: {
     canonical: "https://arcadiagames.app/games",
   },

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { pushRecent } from "@/lib/recent";
+import { readFavorites, toggleFavorite } from "@/lib/favorites";
 import { recordPlay, saveGameState } from "@/lib/progress";
 import { formatCount } from "@/lib/format";
 import { supabase } from "@/lib/supabaseClient";
@@ -168,6 +169,25 @@ export default function GamePlayer(props: Props) {
       return rawIframeUrl;
     }
   })();
+
+  useEffect(() => setSaved(readFavorites().some((g) => g.slug === slug)), [slug]);
+
+  /* Page shortcuts: F = fullscreen, L = lights off (the game keeps its own keys) */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const el = e.target as HTMLElement | null;
+      if (el?.closest?.("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (k === "l") setTheater((t) => !t);
+      if (k === "f") {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else void stageRef.current?.requestFullscreen?.();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   /* Remember this player's earlier vote */
   useEffect(() => {
@@ -632,13 +652,11 @@ export default function GamePlayer(props: Props) {
 
             <button
               type="button"
-              onClick={() => {
-                pushRecent({ slug, title, thumbnailUrl });
-                setSaved(true);
-              }}
+              onClick={() => setSaved(toggleFavorite({ slug, title, thumbnailUrl }))}
+              aria-pressed={saved}
               className={btn}
             >
-              {saved ? "✓ Saved" : "♡ Save"}
+              {saved ? "♥ Saved" : "♡ Save"}
             </button>
             <button type="button" onClick={shareGame} className={btn}>
               ↗ Share
@@ -657,14 +675,14 @@ export default function GamePlayer(props: Props) {
               ↻ Reload
             </button>
             <button type="button" onClick={() => setTheater(!theater)} className={btn}>
-              {theater ? "☀ Lights On" : "🌙 Lights Off"}
+              {theater ? "☀ Lights On (L)" : "🌙 Lights Off (L)"}
             </button>
             <button
               type="button"
               onClick={fullOn ? exitFullscreen : enterFullscreen}
               className="rounded-xl bg-arcade px-4 py-1.5 text-xs font-extrabold text-ink shadow-md shadow-arcade/30 transition hover:brightness-110 cursor-pointer"
             >
-              ⛶ Fullscreen
+              ⛶ Fullscreen (F)
             </button>
           </div>
         </div>

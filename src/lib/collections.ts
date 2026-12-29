@@ -208,6 +208,24 @@ export const COLLECTIONS: Collection[] = [
     intro:
       "Mine, build and explore blocky worlds. Every game here is free and runs in your browser on phone or PC, with no download.",
   },
+  {
+    slug: "pool",
+    name: "Pool & Billiards",
+    icon: "🎱",
+    seoName: "Pool Games",
+    match: "\\m(pool|billiard|billiards)\\M",
+    intro:
+      "Line up the shot and clear the table. Play 9 ball and 8 ball pool and billiards in your browser on phone or PC, free and with no download.",
+  },
+  {
+    slug: "snow",
+    name: "Snow Games",
+    icon: "❄️",
+    seoName: "Snow Games",
+    match: "\\msnow|\\m(ski|sled)\\M",
+    intro:
+      "Sled, ski and battle in the snow. Endless downhill runs and winter arenas that play free in your browser on phone or PC, with no download.",
+  },
 ];
 
 export function getCollection(slug: string): Collection | null {

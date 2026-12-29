@@ -9,18 +9,26 @@ const BASE = "https://arcadiagames.app";
 
 export async function GET() {
   const db = getSupabase();
-  const [{ data: games }, { data: cats }] = await Promise.all([
-    db
+  // The database returns at most 1,000 rows per request, so read in batches.
+  const allGames = async () => {
+    const query = db
       .from("games")
       .select("slug, updated_at, category:categories(slug)")
       .eq("is_published", true)
       .order("play_count", { ascending: false })
-      .range(0, 9999),
-    db.from("categories").select("slug"),
-  ]);
+      .order("slug");
+    let { data } = await query.range(0, 999);
+    const rows = data ?? [];
+    while (data?.length === 1000) {
+      ({ data } = await query.range(rows.length, rows.length + 999));
+      rows.push(...(data ?? []));
+    }
+    return rows;
+  };
+  const [games, { data: cats }] = await Promise.all([allGames(), db.from("categories").select("slug")]);
 
   const perCategory: Record<string, number> = {};
-  for (const g of games ?? []) {
+  for (const g of games) {
     const c = Array.isArray(g.category) ? g.category[0] : g.category;
     if (c) perCategory[c.slug] = (perCategory[c.slug] ?? 0) + 1;
   }
@@ -53,7 +61,7 @@ export async function GET() {
       (g) =>
         `<url><loc>${BASE}/guides/${g.slug}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     ),
-    ...(games ?? []).map(
+    ...games.map(
       (g) =>
         `<url><loc>${BASE}/game/${g.slug}</loc><lastmod>${new Date(g.updated_at).toISOString()}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
     ),

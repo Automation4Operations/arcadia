@@ -230,7 +230,14 @@ export async function searchGames({
   const keyword = q?.trim().replace(/[%_,()\\]/g, " ");
   if (keyword) query = query.ilike("title", "%" + keyword + "%");
 
-  const rows = check(await query.order("play_count", { ascending: false }).limit(take)) as any[];
+  // The database returns at most 1,000 rows per request, so read in batches.
+  const ordered = query.order("play_count", { ascending: false }).order("slug");
+  const rows: any[] = [];
+  for (let from = 0; from < take; from += 1000) {
+    const batch = check(await ordered.range(from, Math.min(from + 1000, take) - 1)) as any[];
+    rows.push(...batch);
+    if (batch.length < 1000) break;
+  }
 
   // Few title matches? Add games whose description mentions the words.
   if (keyword && rows.length < Math.min(take, 12) && !category && !allowedIds) {
